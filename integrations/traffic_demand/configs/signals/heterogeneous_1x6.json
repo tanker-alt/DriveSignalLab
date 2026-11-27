@@ -1,0 +1,1499 @@
+{
+  "conflict_safety_certified": false,
+  "dynamic_validated": false,
+  "map_sha256": "2960e17f08fe193ae792a3ef02a05b0cfe861ffbf42698dcc667874eb681409d",
+  "plan_sha256": "413b91785746a973e44d762c65afe23f2a05faf664f93dec9a34210e198101ef",
+  "schema_version": "traffic_demand.network_signals.1",
+  "signals": {
+    "1011": {
+      "junction_id": 10,
+      "lane_id": -1,
+      "road_id": 1
+    },
+    "1012": {
+      "junction_id": 10,
+      "lane_id": -2,
+      "road_id": 1
+    },
+    "1031": {
+      "junction_id": 10,
+      "lane_id": -1,
+      "road_id": 3
+    },
+    "1032": {
+      "junction_id": 10,
+      "lane_id": -2,
+      "road_id": 3
+    },
+    "1041": {
+      "junction_id": 10,
+      "lane_id": -1,
+      "road_id": 4
+    },
+    "1042": {
+      "junction_id": 10,
+      "lane_id": -2,
+      "road_id": 4
+    },
+    "11011": {
+      "junction_id": 10010,
+      "lane_id": -1,
+      "road_id": 10001
+    },
+    "11012": {
+      "junction_id": 10010,
+      "lane_id": -2,
+      "road_id": 10001
+    },
+    "11031": {
+      "junction_id": 10010,
+      "lane_id": -1,
+      "road_id": 10003
+    },
+    "11032": {
+      "junction_id": 10010,
+      "lane_id": -2,
+      "road_id": 10003
+    },
+    "11041": {
+      "junction_id": 10010,
+      "lane_id": -1,
+      "road_id": 10004
+    },
+    "11042": {
+      "junction_id": 10010,
+      "lane_id": -2,
+      "road_id": 10004
+    },
+    "21011": {
+      "junction_id": 20010,
+      "lane_id": -1,
+      "road_id": 20001
+    },
+    "21012": {
+      "junction_id": 20010,
+      "lane_id": -2,
+      "road_id": 20001
+    },
+    "21013": {
+      "junction_id": 20010,
+      "lane_id": -3,
+      "road_id": 20001
+    },
+    "21021": {
+      "junction_id": 20010,
+      "lane_id": -1,
+      "road_id": 20002
+    },
+    "21022": {
+      "junction_id": 20010,
+      "lane_id": -2,
+      "road_id": 20002
+    },
+    "21023": {
+      "junction_id": 20010,
+      "lane_id": -3,
+      "road_id": 20002
+    },
+    "21031": {
+      "junction_id": 20010,
+      "lane_id": -1,
+      "road_id": 20003
+    },
+    "21032": {
+      "junction_id": 20010,
+      "lane_id": -2,
+      "road_id": 20003
+    },
+    "21033": {
+      "junction_id": 20010,
+      "lane_id": -3,
+      "road_id": 20003
+    },
+    "21041": {
+      "junction_id": 20010,
+      "lane_id": -1,
+      "road_id": 20004
+    },
+    "21042": {
+      "junction_id": 20010,
+      "lane_id": -2,
+      "road_id": 20004
+    },
+    "21043": {
+      "junction_id": 20010,
+      "lane_id": -3,
+      "road_id": 20004
+    },
+    "31011": {
+      "junction_id": 30010,
+      "lane_id": -1,
+      "road_id": 30001
+    },
+    "31012": {
+      "junction_id": 30010,
+      "lane_id": -2,
+      "road_id": 30001
+    },
+    "31013": {
+      "junction_id": 30010,
+      "lane_id": -3,
+      "road_id": 30001
+    },
+    "31021": {
+      "junction_id": 30010,
+      "lane_id": -1,
+      "road_id": 30002
+    },
+    "31022": {
+      "junction_id": 30010,
+      "lane_id": -2,
+      "road_id": 30002
+    },
+    "31023": {
+      "junction_id": 30010,
+      "lane_id": -3,
+      "road_id": 30002
+    },
+    "31031": {
+      "junction_id": 30010,
+      "lane_id": -1,
+      "road_id": 30003
+    },
+    "31032": {
+      "junction_id": 30010,
+      "lane_id": -2,
+      "road_id": 30003
+    },
+    "31033": {
+      "junction_id": 30010,
+      "lane_id": -3,
+      "road_id": 30003
+    },
+    "31041": {
+      "junction_id": 30010,
+      "lane_id": -1,
+      "road_id": 30004
+    },
+    "31042": {
+      "junction_id": 30010,
+      "lane_id": -2,
+      "road_id": 30004
+    },
+    "31043": {
+      "junction_id": 30010,
+      "lane_id": -3,
+      "road_id": 30004
+    },
+    "41011": {
+      "junction_id": 40010,
+      "lane_id": -1,
+      "road_id": 40001
+    },
+    "41012": {
+      "junction_id": 40010,
+      "lane_id": -2,
+      "road_id": 40001
+    },
+    "41013": {
+      "junction_id": 40010,
+      "lane_id": -3,
+      "road_id": 40001
+    },
+    "41021": {
+      "junction_id": 40010,
+      "lane_id": -1,
+      "road_id": 40002
+    },
+    "41022": {
+      "junction_id": 40010,
+      "lane_id": -2,
+      "road_id": 40002
+    },
+    "41023": {
+      "junction_id": 40010,
+      "lane_id": -3,
+      "road_id": 40002
+    },
+    "41031": {
+      "junction_id": 40010,
+      "lane_id": -1,
+      "road_id": 40003
+    },
+    "41032": {
+      "junction_id": 40010,
+      "lane_id": -2,
+      "road_id": 40003
+    },
+    "41033": {
+      "junction_id": 40010,
+      "lane_id": -3,
+      "road_id": 40003
+    },
+    "41041": {
+      "junction_id": 40010,
+      "lane_id": -1,
+      "road_id": 40004
+    },
+    "41042": {
+      "junction_id": 40010,
+      "lane_id": -2,
+      "road_id": 40004
+    },
+    "41043": {
+      "junction_id": 40010,
+      "lane_id": -3,
+      "road_id": 40004
+    },
+    "51011": {
+      "junction_id": 50010,
+      "lane_id": -1,
+      "road_id": 50001
+    },
+    "51012": {
+      "junction_id": 50010,
+      "lane_id": -2,
+      "road_id": 50001
+    },
+    "51031": {
+      "junction_id": 50010,
+      "lane_id": -1,
+      "road_id": 50003
+    },
+    "51032": {
+      "junction_id": 50010,
+      "lane_id": -2,
+      "road_id": 50003
+    },
+    "51041": {
+      "junction_id": 50010,
+      "lane_id": -1,
+      "road_id": 50004
+    },
+    "51042": {
+      "junction_id": 50010,
+      "lane_id": -2,
+      "road_id": 50004
+    }
+  },
+  "units": [
+    {
+      "always_green": [
+        "1012",
+        "1032",
+        "1042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        10
+      ],
+      "signal_ids": [
+        "1011",
+        "1012",
+        "1031",
+        "1032",
+        "1041",
+        "1042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "1011": "Red",
+            "1012": "Green",
+            "1031": "Green",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "1011": "Red",
+            "1012": "Green",
+            "1031": "Yellow",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "1011": "Red",
+            "1012": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "1011": "Red",
+            "1012": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Green",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "1011": "Red",
+            "1012": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Yellow",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "1011": "Red",
+            "1012": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Green",
+          "seconds": 12,
+          "states": {
+            "1011": "Green",
+            "1012": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Yellow",
+          "seconds": 3,
+          "states": {
+            "1011": "Yellow",
+            "1012": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "west_Red",
+          "seconds": 2,
+          "states": {
+            "1011": "Red",
+            "1012": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        }
+      ],
+      "unit_id": "10"
+    },
+    {
+      "always_green": [
+        "11012",
+        "11032",
+        "11042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        10010
+      ],
+      "signal_ids": [
+        "11011",
+        "11012",
+        "11031",
+        "11032",
+        "11041",
+        "11042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11031": "Green",
+            "11032": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11031": "Yellow",
+            "11032": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11031": "Red",
+            "11032": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11031": "Red",
+            "11032": "Green",
+            "11041": "Green",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11031": "Red",
+            "11032": "Green",
+            "11041": "Yellow",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11031": "Red",
+            "11032": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Green",
+          "seconds": 12,
+          "states": {
+            "11011": "Green",
+            "11012": "Green",
+            "11031": "Red",
+            "11032": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Yellow",
+          "seconds": 3,
+          "states": {
+            "11011": "Yellow",
+            "11012": "Green",
+            "11031": "Red",
+            "11032": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "west_Red",
+          "seconds": 2,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11031": "Red",
+            "11032": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        }
+      ],
+      "unit_id": "10010"
+    },
+    {
+      "always_green": [
+        "21013",
+        "21023",
+        "21033",
+        "21043"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "cross",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 90,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        20010
+      ],
+      "signal_ids": [
+        "21011",
+        "21012",
+        "21013",
+        "21021",
+        "21022",
+        "21023",
+        "21031",
+        "21032",
+        "21033",
+        "21041",
+        "21042",
+        "21043"
+      ],
+      "source_policy": "four protected phases; right always green",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Green",
+          "seconds": 20,
+          "states": {
+            "21011": "Red",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Green",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Green",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Yellow",
+          "seconds": 3,
+          "states": {
+            "21011": "Red",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Yellow",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Yellow",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Red",
+          "seconds": 2,
+          "states": {
+            "21011": "Red",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Green",
+          "seconds": 15,
+          "states": {
+            "21011": "Red",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Green",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Green",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Yellow",
+          "seconds": 3,
+          "states": {
+            "21011": "Red",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Yellow",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Yellow",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Red",
+          "seconds": 2,
+          "states": {
+            "21011": "Red",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Green",
+          "seconds": 20,
+          "states": {
+            "21011": "Red",
+            "21012": "Green",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Green",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Yellow",
+          "seconds": 3,
+          "states": {
+            "21011": "Red",
+            "21012": "Yellow",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Yellow",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Red",
+          "seconds": 2,
+          "states": {
+            "21011": "Red",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Green",
+          "seconds": 15,
+          "states": {
+            "21011": "Green",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Green",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Yellow",
+          "seconds": 3,
+          "states": {
+            "21011": "Yellow",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Yellow",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Red",
+          "seconds": 2,
+          "states": {
+            "21011": "Red",
+            "21012": "Red",
+            "21013": "Green",
+            "21021": "Red",
+            "21022": "Red",
+            "21023": "Green",
+            "21031": "Red",
+            "21032": "Red",
+            "21033": "Green",
+            "21041": "Red",
+            "21042": "Red",
+            "21043": "Green"
+          }
+        }
+      ],
+      "unit_id": "20010"
+    },
+    {
+      "always_green": [
+        "31013",
+        "31023",
+        "31033",
+        "31043"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "cross",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 90,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        30010
+      ],
+      "signal_ids": [
+        "31011",
+        "31012",
+        "31013",
+        "31021",
+        "31022",
+        "31023",
+        "31031",
+        "31032",
+        "31033",
+        "31041",
+        "31042",
+        "31043"
+      ],
+      "source_policy": "four protected phases; right always green",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Green",
+          "seconds": 20,
+          "states": {
+            "31011": "Red",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Green",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Green",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Yellow",
+          "seconds": 3,
+          "states": {
+            "31011": "Red",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Yellow",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Yellow",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Red",
+          "seconds": 2,
+          "states": {
+            "31011": "Red",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Green",
+          "seconds": 15,
+          "states": {
+            "31011": "Red",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Green",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Green",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Yellow",
+          "seconds": 3,
+          "states": {
+            "31011": "Red",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Yellow",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Yellow",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Red",
+          "seconds": 2,
+          "states": {
+            "31011": "Red",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Green",
+          "seconds": 20,
+          "states": {
+            "31011": "Red",
+            "31012": "Green",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Green",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Yellow",
+          "seconds": 3,
+          "states": {
+            "31011": "Red",
+            "31012": "Yellow",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Yellow",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Red",
+          "seconds": 2,
+          "states": {
+            "31011": "Red",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Green",
+          "seconds": 15,
+          "states": {
+            "31011": "Green",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Green",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Yellow",
+          "seconds": 3,
+          "states": {
+            "31011": "Yellow",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Yellow",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Red",
+          "seconds": 2,
+          "states": {
+            "31011": "Red",
+            "31012": "Red",
+            "31013": "Green",
+            "31021": "Red",
+            "31022": "Red",
+            "31023": "Green",
+            "31031": "Red",
+            "31032": "Red",
+            "31033": "Green",
+            "31041": "Red",
+            "31042": "Red",
+            "31043": "Green"
+          }
+        }
+      ],
+      "unit_id": "30010"
+    },
+    {
+      "always_green": [
+        "41013",
+        "41023",
+        "41033",
+        "41043"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "cross",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 90,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        40010
+      ],
+      "signal_ids": [
+        "41011",
+        "41012",
+        "41013",
+        "41021",
+        "41022",
+        "41023",
+        "41031",
+        "41032",
+        "41033",
+        "41041",
+        "41042",
+        "41043"
+      ],
+      "source_policy": "four protected phases; right always green",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Green",
+          "seconds": 20,
+          "states": {
+            "41011": "Red",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Green",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Green",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Yellow",
+          "seconds": 3,
+          "states": {
+            "41011": "Red",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Yellow",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Yellow",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_STRAIGHT_Red",
+          "seconds": 2,
+          "states": {
+            "41011": "Red",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Green",
+          "seconds": 15,
+          "states": {
+            "41011": "Red",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Green",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Green",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Yellow",
+          "seconds": 3,
+          "states": {
+            "41011": "Red",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Yellow",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Yellow",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "NS_LEFT_Red",
+          "seconds": 2,
+          "states": {
+            "41011": "Red",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Green",
+          "seconds": 20,
+          "states": {
+            "41011": "Red",
+            "41012": "Green",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Green",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Yellow",
+          "seconds": 3,
+          "states": {
+            "41011": "Red",
+            "41012": "Yellow",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Yellow",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_STRAIGHT_Red",
+          "seconds": 2,
+          "states": {
+            "41011": "Red",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Green",
+          "seconds": 15,
+          "states": {
+            "41011": "Green",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Green",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Yellow",
+          "seconds": 3,
+          "states": {
+            "41011": "Yellow",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Yellow",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "EW_LEFT_Red",
+          "seconds": 2,
+          "states": {
+            "41011": "Red",
+            "41012": "Red",
+            "41013": "Green",
+            "41021": "Red",
+            "41022": "Red",
+            "41023": "Green",
+            "41031": "Red",
+            "41032": "Red",
+            "41033": "Green",
+            "41041": "Red",
+            "41042": "Red",
+            "41043": "Green"
+          }
+        }
+      ],
+      "unit_id": "40010"
+    },
+    {
+      "always_green": [
+        "51012",
+        "51032",
+        "51042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        50010
+      ],
+      "signal_ids": [
+        "51011",
+        "51012",
+        "51031",
+        "51032",
+        "51041",
+        "51042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51031": "Green",
+            "51032": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51031": "Yellow",
+            "51032": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51031": "Red",
+            "51032": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51031": "Red",
+            "51032": "Green",
+            "51041": "Green",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51031": "Red",
+            "51032": "Green",
+            "51041": "Yellow",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51031": "Red",
+            "51032": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Green",
+          "seconds": 12,
+          "states": {
+            "51011": "Green",
+            "51012": "Green",
+            "51031": "Red",
+            "51032": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Yellow",
+          "seconds": 3,
+          "states": {
+            "51011": "Yellow",
+            "51012": "Green",
+            "51031": "Red",
+            "51032": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "west_Red",
+          "seconds": 2,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51031": "Red",
+            "51032": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        }
+      ],
+      "unit_id": "50010"
+    }
+  ]
+}

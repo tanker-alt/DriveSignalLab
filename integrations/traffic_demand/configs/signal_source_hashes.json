@@ -1,0 +1,10 @@
+{
+  "hashes": {
+    "control_four_phases.py": "38fdbaf11cbde1f5c3c31e6cc2dae9edd7d01ed4d6948c152bf8221c99d165e6",
+    "control_junction_phases.py": "4d3310962f907b6c3fcf889cb7769432e41629ce2c384fb355c8b3a383b6d473",
+    "control_roundabout_phases.py": "7238a98ab1c9fe988f442003f6e68003abbe6187844cd3ccab99b7becafa3ac3",
+    "control_t_phases.py": "c002634f45f44a41f1a717c99e7e485e77076817d543592ce5e026f9bc13bbba",
+    "roundabout_phase_example.json": "8ceb1e90b699714dc2a9f430e6ae9a4d06be9e75395d46f320a07f680e5a6ffe"
+  },
+  "phase_parity_checks": 96
+}

@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:traffic_demand:config:1",
+  "title": "Traffic demand configuration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "map_id",
+    "map_sha256",
+    "route_catalog_sha256",
+    "seed",
+    "begin_s",
+    "duration_s",
+    "profile",
+    "demand_scale",
+    "entry_rates_vph",
+    "arrival_model",
+    "od_profile",
+    "depart_lane_policy",
+    "vehicle_type"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "traffic_demand.config.1"
+    },
+    "map_id": {
+      "enum": [
+        "cross_1x6",
+        "cross_3x3",
+        "heterogeneous_1x6",
+        "heterogeneous_3x3",
+        "heterogeneous_3x3_roundabout",
+        "t_1x6",
+        "t_3x3"
+      ]
+    },
+    "map_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "route_catalog_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "begin_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "profile": {
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "overload"
+      ]
+    },
+    "demand_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "entry_rates_vph": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "arrival_model": {
+      "enum": [
+        "deterministic",
+        "poisson"
+      ]
+    },
+    "route_mode": {
+      "enum": [
+        "catalog",
+        "random_turns"
+      ]
+    },
+    "route_bundle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "od_profile": {
+      "enum": [
+        "balanced",
+        "weighted"
+      ]
+    },
+    "route_weights": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "depart_lane_policy": {
+      "const": "fixed_from_route"
+    },
+    "vehicle_type": {
+      "const": "passenger"
+    },
+    "time_profile": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "begin_s",
+          "end_s",
+          "multiplier"
+        ],
+        "properties": {
+          "begin_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "multiplier": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "od_profile": {
+            "const": "weighted"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "route_weights"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "route_weights"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "route_mode"
+        ],
+        "properties": {
+          "route_mode": {
+            "const": "random_turns"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "route_bundle"
+        ]
+      }
+    }
+  ]
+}

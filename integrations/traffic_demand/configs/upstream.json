@@ -1,0 +1,42 @@
+{
+  "maps": {
+    "commit": "bb54f6fc48cbf3c5415c87aa8f0b07cef0ab9de5",
+    "branch": "maps",
+    "maps": {
+      "cross_1x6": {
+        "map.xodr": "32e73cd18e5581f6cfbf5aaa236bca39db7cf7a6c1d74f87ada3e7f817bead3f",
+        "manifest.json": "86ba294bddddc6eae62160b0abc1e14072f65099e774eb20095bde60273eb479"
+      },
+      "cross_3x3": {
+        "map.xodr": "0bf7316ae70eedbabd6cc2cb9c7f9179d4ebcd3470f9ecb166da5f9df67abdf4",
+        "manifest.json": "2b4681aa00d6a094f8191c7cc5964e3286a39fd47240ed6d2b139a4680a73572"
+      },
+      "heterogeneous_1x6": {
+        "map.xodr": "2960e17f08fe193ae792a3ef02a05b0cfe861ffbf42698dcc667874eb681409d",
+        "manifest.json": "e78aa6441d2801461dbbd55777de7a19c4199701e7838eb4cad4e1c90da283b0"
+      },
+      "heterogeneous_3x3": {
+        "map.xodr": "4aadae8158f611decf099ec3d7f8a940b45af603712f0c172a7a4302f5e5d23d",
+        "manifest.json": "c899e3ea8c2cd04f350feafe73230b4f92615a16a84777026a12b65d4262b6cd"
+      },
+      "heterogeneous_3x3_roundabout": {
+        "map.xodr": "5b4ea42c24f0e94d5254504ec76988620efa2dbe3a6ba1907b927a4ceaf090ab",
+        "manifest.json": "c0064c01fccda97f781a289e7b0cebc4256bc6a03f2bc77204468201dd01a812"
+      },
+      "t_1x6": {
+        "map.xodr": "e43714fb705ab574c552d7b21064d2317378f5468bc26b57274b672718873dda",
+        "manifest.json": "5863e46c7f599c1e12fc6c0f75be31aecfaa4b2ec4c5f3660da362aca690e88b"
+      },
+      "t_3x3": {
+        "map.xodr": "94ae3d8f5404517503b42692badc6b296b5ab36b38bfd87d19610014d19f7b52",
+        "manifest.json": "b709666392e5e8941772c3245ac2d2e6bb03ca177c10b90a1683162544bd9ddc"
+      }
+    }
+  },
+  "evaluation": {
+    "commit": "46ddd66d4d59cf2875754d669389e856f066fc92",
+    "branch": "feat/collection-evaluation",
+    "path": "EvaluationMetrics/evaluation/traffic_efficiency.py",
+    "sha256": "830ffab0e99c8b4b3447fbc48add1e362b8d9206048b168215121d9da192e22c"
+  }
+}

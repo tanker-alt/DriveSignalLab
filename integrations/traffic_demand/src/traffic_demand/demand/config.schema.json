@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Traffic demand configuration",
+  "oneOf": [
+    {
+      "$ref": "config.catalog.schema.json"
+    },
+    {
+      "$ref": "config.random.schema.json"
+    }
+  ]
+}

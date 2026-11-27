@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:traffic_demand:config:2",
+  "title": "Per-trip random turns configuration v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "map_id",
+    "map_sha256",
+    "seed",
+    "begin_s",
+    "duration_s",
+    "profile",
+    "demand_scale",
+    "entry_rates_vph",
+    "arrival_model",
+    "depart_lane_policy",
+    "vehicle_type",
+    "route_mode",
+    "routing"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "traffic_demand.config.2"
+    },
+    "map_id": {
+      "enum": [
+        "cross_1x6",
+        "cross_3x3",
+        "heterogeneous_1x6",
+        "heterogeneous_3x3",
+        "heterogeneous_3x3_roundabout",
+        "t_1x6",
+        "t_3x3"
+      ]
+    },
+    "map_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "begin_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "profile": {
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "overload"
+      ]
+    },
+    "demand_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "entry_rates_vph": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "arrival_model": {
+      "enum": [
+        "deterministic",
+        "poisson"
+      ]
+    },
+    "route_mode": {
+      "const": "random_turns"
+    },
+    "depart_lane_policy": {
+      "const": "fixed_from_route"
+    },
+    "vehicle_type": {
+      "const": "passenger"
+    },
+    "time_profile": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "begin_s",
+          "end_s",
+          "multiplier"
+        ],
+        "properties": {
+          "begin_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "multiplier": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "policy": {
+          "enum": [
+            "uniform",
+            "weighted"
+          ]
+        },
+        "lane_change_m": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 200
+        },
+        "max_junctions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "max_attempts_per_trip": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "max_unique_routes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "require_movement_coverage": {
+          "type": "boolean"
+        },
+        "turn_weights": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "left",
+            "straight",
+            "right"
+          ],
+          "properties": {
+            "left": {
+              "type": "number",
+              "minimum": 0
+            },
+            "straight": {
+              "type": "number",
+              "minimum": 0
+            },
+            "right": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "anyOf": [
+            {
+              "properties": {
+                "left": {
+                  "exclusiveMinimum": 0
+                }
+              }
+            },
+            {
+              "properties": {
+                "straight": {
+                  "exclusiveMinimum": 0
+                }
+              }
+            },
+            {
+              "properties": {
+                "right": {
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          ]
+        },
+        "junction_turn_weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "left",
+              "straight",
+              "right"
+            ],
+            "properties": {
+              "left": {
+                "type": "number",
+                "minimum": 0
+              },
+              "straight": {
+                "type": "number",
+                "minimum": 0
+              },
+              "right": {
+                "type": "number",
+                "minimum": 0
+              }
+            },
+            "anyOf": [
+              {
+                "properties": {
+                  "left": {
+                    "exclusiveMinimum": 0
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "straight": {
+                    "exclusiveMinimum": 0
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "right": {
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "policy"
+            ],
+            "properties": {
+              "policy": {
+                "const": "weighted"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "turn_weights"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "turn_weights"
+                  ]
+                },
+                {
+                  "required": [
+                    "junction_turn_weights"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
