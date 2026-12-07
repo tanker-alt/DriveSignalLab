@@ -37,6 +37,13 @@
     "commit": "46ddd66d4d59cf2875754d669389e856f066fc92",
     "branch": "feat/collection-evaluation",
     "path": "EvaluationMetrics/evaluation/traffic_efficiency.py",
-    "sha256": "830ffab0e99c8b4b3447fbc48add1e362b8d9206048b168215121d9da192e22c"
+    "sha256": "eea7fa3559324909f351f130676d598af169123f56ec5027c699e178cef0ced9",
+    "previous_sha256": "830ffab0e99c8b4b3447fbc48add1e362b8d9206048b168215121d9da192e22c"
+  },
+  "local_maps": {
+    "closet_3x3": {
+      "manifest.json": "eefce757408385d77ba16e062e385fe45e0cc6b8de752809ab1a7b96f83c76ca",
+      "map.xodr": "1c9ad688855a3ad2bb3b53983b8e8d54b7a951d5bf4e9e917ae0b6560d744815"
+    }
   }
 }

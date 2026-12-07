@@ -110,12 +110,7 @@ class SpeedCommands:
             base = record.get('speed_policy_command', (self.target_speed, 0))
             cap = self.caps.get(key)
             command = base
-            if cap is not None:
-                limit = speed_limit(record) if base[0] is None or cap[0] is None else 1
-                def kmh(c):
-                    return (limit if c[0] is None else c[0])*(1-c[1]/100)
-                command = cap if kmh(cap) < kmh(base) else base
-            reason = 'sweep_guard' if command == cap and cap is not None else record.get('speed_reason', 'cruise')
+            reason = record.get('speed_reason', 'cruise')
             if self.protect_waiting_at_red:
                 signal = record.get('signal_wait')
                 if (signal and signal['state'] == 'Red'
@@ -132,6 +127,31 @@ class SpeedCommands:
                     if allowed_kmh < nominal * (1 - command[1] / 100):
                         command = (allowed_kmh, 0)
                         reason = 'red_stop_line_guard'
+            safety = record.get('forward_safety')
+            boundary = record.get('boundary_speed_cap')
+            admission = record.get('junction_admission_hold')
+            if safety is not None or boundary is not None or admission is not None:
+                nominal = speed_limit(record) if command[0] is None else command[0]
+                effective = nominal * (1 - command[1] / 100)
+                if safety is not None and safety[0] < effective:
+                    command, reason = (safety[0], 0), 'forward_gap'
+                    effective = safety[0]
+                if boundary is not None and boundary < effective:
+                    command, reason = (boundary, 0), 'boundary_approach'
+                    effective = boundary
+                if admission is not None:
+                    remaining = max(0., admission['distance_m'] - 1.5)
+                    allowed = (math.sqrt(1. + 4.*remaining) - 1.) * 3.6
+                    if allowed < effective:
+                        command, reason = (allowed, 0), 'junction_admission'
+            if cap is not None:
+                limit = speed_limit(record) if command[0] is None or cap[0] is None else 1
+                effective = (limit if command[0] is None else command[0])*(1-command[1]/100)
+                sweep = (limit if cap[0] is None else cap[0])*(1-cap[1]/100)
+                if sweep < effective:
+                    if record.get('lane_task_control_active'):
+                        record['lane_task_recovery_cap_kmh'] = effective
+                    command, reason = cap, 'sweep_guard'
             record['final_speed_command'] = dict(target_kmh=command[0], reduction_pct=command[1], reason=reason)
             previous = record.get('last_submitted_speed')
             if previous is not None and previous[0] == command[0] and abs(previous[1]-command[1]) < .01:
@@ -196,12 +216,19 @@ def trace_sample(record, now, log):
     else:
         record.pop('reverse_reported', None)
     trace = record.setdefault('control_trace', deque(maxlen=100))
+    command = record.get('final_speed_command') or {}
+    safety = record.get('forward_safety')
+    effective_forward_gap = (dict(vehicle_id=safety[1], gap_m=safety[2], cap_kmh=safety[0], emergency=safety[3])
+                             if safety is not None and (safety[3] or command.get('reason') == 'forward_gap') else None)
     trace.append(dict(sim_s=now, x=location.x, y=location.y, speed_mps=speed,
                       yaw=observed(record, 'transform').rotation.yaw,
                       lane=record.get('last_lane'), phase=request.get('phase', 'idle'),
-                      command=record.get('final_speed_command'),
+                      command=command, forward_gap=effective_forward_gap,
+                      manual_control=(record.get('lane_task_control') if record.get('lane_task_control_active')
+                                      else record.get('protected_control') if record.get('protected_path') else None),
                       stopped_s=record['continuous_stopped_s'], no_progress_s=record['no_progress_s'],
-                      blocker=record.get('lane_change_blocker'), stagnation_reason=cause,
+                      blocker=record.get('sweep_guard_leader') or record.get('lane_change_blocker'),
+                      stagnation_reason=cause,
                       signal=record.get('signal_wait'), gap_negotiation=record.get('gap_negotiation'),
                       lane_window=record.get('lane_window')))
     stalled = record['no_progress_s'] >= 30

@@ -1,1 +1,3 @@
 tools/traffic_efficiency.patch text eol=lf
+configs/maps/**/map.xodr -text whitespace=cr-at-eol
+configs/maps/**/manifest.json text eol=lf

@@ -13,6 +13,7 @@ class RingConflictGuard:
         self.conflicts = {}
         self.conflict_end = {}
         self.held = {}
+        self.held_movements = {}
         self.admitted = {}
         self.committed = {}
         if not rings:
@@ -59,7 +60,7 @@ class RingConflictGuard:
 
     def approach(self, record):
         stop = record.get('signal_wait')
-        if stop is None or stop['front_to_stop_m'] < -24:
+        if stop is None or stop['front_to_stop_m'] < -max(24., record.get('last_speed_mps', 0.)**2 / 4. + 4.):
             return None
         progress = record['progress']
         index = progress.stage_index + 1
@@ -82,7 +83,7 @@ class RingConflictGuard:
         if waypoint.road_id != movement['target']:
             return False
         offset = waypoint.s if movement['target_lane'] < 0 else self.lengths[waypoint.road_id] - waypoint.s
-        return offset < 5
+        return offset < max(5., bounds(record).extent.x + .8)
 
     def blocks_conflict(self, record, current, other):
         waypoint = record.get('frame_waypoint')
@@ -104,17 +105,11 @@ class RingConflictGuard:
 
     def room_in_target(self, active):
         nearest_rear = {}
-        ring_count = {}
         for aid, record in active.items():
             waypoint = record.get('frame_waypoint')
             if waypoint is None:
                 continue
             lane = (waypoint.road_id, waypoint.lane_id)
-            movement = lane if lane in self.movements else self.committed.get(aid)
-            circular_lane = self.target_lane(movement) if movement else lane
-            if circular_lane[0] in self.ring_roads:
-                group = self.ring_roads[circular_lane[0]], circular_lane[1]
-                ring_count[group] = ring_count.get(group, 0) + 1
             if waypoint.road_id not in self.lengths or waypoint.is_junction:
                 continue
             station = waypoint.s if waypoint.lane_id < 0 else self.lengths[waypoint.road_id] - waypoint.s
@@ -122,13 +117,26 @@ class RingConflictGuard:
             lead = nearest_rear.get(lane)
             if lead is None or rear < lead[0]:
                 nearest_rear[lane] = (rear, aid)
-        return nearest_rear, ring_count
+        return nearest_rear
+
+    def has_circulating_room(self, target, receiving, nearest_rear, required_gap):
+        """Keep receiving space for a circulating vehicle on each ring lane."""
+        ring_id = self.ring_roads.get(target[0])
+        if ring_id is None:
+            return True
+        for road, group in self.ring_roads.items():
+            other = (road, target[1])
+            if group == ring_id and other != target and other not in receiving:
+                if nearest_rear.get(other, (math.inf, None))[0] >= required_gap:
+                    return True
+        return False
 
     def update(self, active, now, log):
         self.committed = {aid: key for aid, key in self.committed.items()
                           if aid in active and self.occupies(active[aid], key)}
-        requests = []
+        requests_by_approach = {}
         held = {}
+        held_movements = {}
         for aid, record in active.items():
             if aid in self.committed or 'crossed_tick' in record:
                 continue
@@ -140,7 +148,13 @@ class RingConflictGuard:
                               vehicle_id=record['row']['vehicle_id'], connector=list(current))
                 continue
             key = self.approach(record)
-            if key is None or not self.conflicts[key]:
+            if key is None:
+                previous = self.held_movements.get(aid)
+                if previous is not None:
+                    source = self.movements[previous]['source']
+                    if current is None or current[0] == source:
+                        held[aid] = self.held[aid]
+                        held_movements[aid] = previous
                 continue
             stop = record['signal_wait']
             signed = stop['front_to_stop_m']
@@ -151,17 +165,28 @@ class RingConflictGuard:
                 # A bumper can cross the stop line while the vehicle is still
                 # several metres upstream of the connector.
                 eta = max(0., -signed) / max(3., record['last_speed_mps'])
-                requests.append((not previous_grant, not self.movements[key]['circulating'],
-                                 eta, record['row']['vehicle_id'], aid, key))
+                vehicle_id = record['row']['vehicle_id']
+                approach_lane = record['last_lane']
+                request = (not previous_grant, not self.movements[key]['circulating'],
+                           eta, vehicle_id, aid, key)
+                # Only the physical queue head can reserve the receiving lane.
+                # A faster follower can otherwise reserve a different movement
+                # and prevent the vehicle ahead from clearing the approach.
+                rank = (-signed, vehicle_id)
+                current_request = requests_by_approach.get(approach_lane)
+                if current_request is None or rank < current_request[0]:
+                    requests_by_approach[approach_lane] = (rank, request)
             elif signed >= 0:
                 held[aid] = None
+                held_movements[aid] = key
 
         occupied = defaultdict(list)
         for aid, key in self.committed.items():
             occupied[key].append(aid)
         receiving = {self.target_lane(key): aid for aid, key in self.committed.items()}
-        nearest_rear, ring_count = self.room_in_target(active)
+        nearest_rear = self.room_in_target(active)
         admitted_key = {}
+        requests = [request for _, request in requests_by_approach.values()]
         for _, _, _, _, aid, key in sorted(requests):
             blocker = next((actor_id for conflict in sorted(self.conflicts[key])
                             for actor_id in occupied.get(conflict, ())
@@ -169,16 +194,16 @@ class RingConflictGuard:
                             or self.blocks_conflict(active[actor_id], conflict, key)), None)
             target = self.target_lane(key)
             rear, lead = nearest_rear.get(target, (math.inf, None))
-            ring_id = self.ring_roads.get(target[0])
+            required_gap = 2 * bounds(active[aid]).extent.x + 1.4
             reason = 'intersecting_paths'
             if blocker is None and target in receiving:
                 blocker = receiving[target]
                 reason = 'reserved_receiving_space'
-            if blocker is None and rear < 2 * bounds(active[aid]).extent.x + 1.4:
+            if blocker is None and rear < required_gap:
                 blocker = lead
                 reason = 'occupied_receiving_space'
-            ring_full = (ring_id is not None and not self.movements[key]['circulating']
-                         and ring_count.get((ring_id, target[1]), 0) >= 14)
+            ring_full = (blocker is None and not self.movements[key]['circulating']
+                         and not self.has_circulating_room(target, receiving, nearest_rear, required_gap))
             if blocker is None and not ring_full:
                 occupied[key].append(aid)
                 receiving[target] = aid
@@ -188,6 +213,7 @@ class RingConflictGuard:
                               connector=list(key), front_to_stop_m=active[aid]['signal_wait']['front_to_stop_m'])
                 continue
             held[aid] = blocker
+            held_movements[aid] = key
             if aid not in self.held:
                 log.event(now, 'roundabout_conflict_yield', vehicle_id=active[aid]['row']['vehicle_id'],
                           blocker_vehicle_id=active[blocker]['row']['vehicle_id'] if blocker is not None else None,
@@ -197,3 +223,4 @@ class RingConflictGuard:
                 log.event(now, 'roundabout_conflict_release', vehicle_id=active[aid]['row']['vehicle_id'])
         self.admitted = admitted_key
         self.held = held
+        self.held_movements = held_movements

@@ -16,7 +16,7 @@ class StopLineReservationTests(unittest.TestCase):
         }
         self.guard.conflicts = {self.west: {self.east}, self.east: {self.west}}
         self.guard.approach = lambda record: self.east
-        self.guard.room_in_target = lambda active: ({}, {})
+        self.guard.room_in_target = lambda active: {}
         self.guard.committed = {1: self.west}
         self.log = SimpleNamespace(event=lambda *args, **options: None)
         self.active = {
@@ -52,3 +52,36 @@ class StopLineReservationTests(unittest.TestCase):
         self.active[2]['last_lane'] = self.east
         self.guard.update(self.active, 4., self.log)
         self.assertEqual(self.guard.committed, {1: self.west, 2: self.east})
+
+    def test_only_queue_head_can_request_a_connector(self):
+        del self.active[1]
+        head = self.active[2]
+        head['signal_wait']['front_to_stop_m'] = -4
+        follower = dict(head, row={'vehicle_id': 'follower'}, last_speed_mps=15,
+                        signal_wait={'front_to_stop_m': -8, 'state': 'Green'})
+        self.active[3] = follower
+        self.guard.admitted = {3: self.east}
+        self.guard.update(self.active, 4., self.log)
+        self.assertEqual(self.guard.admitted, {2: self.east})
+
+    def test_nonconflicting_movement_still_needs_receiving_space(self):
+        del self.active[1]
+        self.guard.conflicts[self.east] = set()
+        self.active[3] = dict(last_lane=(40021, -1), row={'vehicle_id': 'downstream'},
+                              signal_wait=None)
+        self.guard.approach = lambda record: self.east if record.get('signal_wait') else None
+        self.guard.room_in_target = lambda active: {(40021, -1): (2., 3)}
+        self.guard.update(self.active, 4., self.log)
+        self.assertEqual(self.guard.held, {2: 3})
+        self.assertFalse(self.guard.admitted)
+
+    def test_external_entry_preserves_last_circulating_receiving_space(self):
+        del self.active[1]
+        self.guard.ring_roads = {40020: 'ring', 40021: 'ring'}
+        self.guard.room_in_target = lambda active: {(40020, -1): (2., None)}
+        self.guard.update(self.active, 4., self.log)
+        self.assertEqual(self.guard.held, {2: None})
+
+        self.guard.movements[self.east]['circulating'] = True
+        self.guard.update(self.active, 4.05, self.log)
+        self.assertEqual(self.guard.admitted, {2: self.east})

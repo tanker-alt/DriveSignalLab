@@ -1,5 +1,16 @@
-from .frame_state import observed, bounds, box_center_world
 """Validate and observe native traffic lights without replacing their controller."""
+from .frame_state import observed, bounds, box_center_world
+
+
+def must_stop_for_signal(decisions, signal_id, color, distance_m, speed_mps):
+    """Hold one yellow decision per stop plane until the phase changes."""
+    if color != 'Yellow' or distance_m < 0:
+        decisions.pop(signal_id, None)
+        return color == 'Red' and distance_m >= -.2
+    if signal_id not in decisions:
+        stopping_distance = speed_mps**2 / 7.0 + speed_mps * .2 + .9
+        decisions[signal_id] = distance_m >= stopping_distance
+    return decisions[signal_id]
 
 
 class NativeSignals:

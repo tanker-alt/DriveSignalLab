@@ -14,6 +14,7 @@ class RecoveryPlanner:
         }
         self.cache = {}
         self.exit_paths = {}
+        self.taper_exclusions = frozenset(lateral_exclusions)
         self.edges = {k: set(v) for k, v in graph.edges.items()}
         self.lateral = {}
         # Sample legal change locations once. Do not add junction, opposing,
@@ -49,6 +50,37 @@ class RecoveryPlanner:
     @property
     def exits(self):
         return self.graph.exits if self._restricted_exits is None else self._restricted_exits
+
+    def unverified_boundary_room(self, waypoint, monitor):
+        lane = (waypoint.road_id, waypoint.section_id, waypoint.lane_id)
+        if lane not in self.exits or waypoint.is_junction:
+            return None
+        if tuple(monitor.expected[-1]) == (lane[0], lane[2]) and not monitor.violation:
+            return None
+        return abs(self.graph.segments[lane][1].s - waypoint.s)
+
+    def missed_taper_window(self, waypoint, monitor, speed_mps):
+        if not self.taper_exclusions or monitor.stage_index < 0:
+            return False
+        from .lane_task_path import CHANGE_LENGTH_M, CHANGE_TAIL_M
+        index = monitor.stage_index
+        stages = monitor.stages
+        stage = stages[index]
+        if index+1 >= len(stages) or stage['key'] != ('road', waypoint.road_id):
+            return False
+        kind, road = stages[index+1]['key']
+        expected = stage['lanes'][-1]
+        if kind != 'road' or road not in self.taper_exclusions or waypoint.lane_id == expected:
+            return False
+        lane = (waypoint.road_id, waypoint.section_id, waypoint.lane_id)
+        segments = self.graph.segments.get(lane)
+        if segments is None or all(target[0] != road for target in self.graph.edges[lane]):
+            return False
+        # Reserve room for the next legal change plus one retry at the current speed.
+        moves = abs(waypoint.lane_id-expected)
+        minimum = 20 if speed_mps <= 4. else CHANGE_LENGTH_M + CHANGE_TAIL_M
+        remaining = abs(segments[1].s-waypoint.s)
+        return remaining <= moves*minimum + max(8., 3.*speed_mps)
 
     def path(self, source, destination):
         cache_key = (source, destination)
@@ -305,7 +337,8 @@ def clear_lane_claim(record):
     for name in ('next_gap_check_s', 'lane_change_request', 'lane_change_intent',
                  'lane_change_wait_started', 'lane_change_waiting', 'lane_change_timeout',
                  'gap_assist_request', 'lane_change_speed_limited', 'wait_reported',
-                 'early_gap_plan', 'lane_task_rank', 'lane_change_blocker', 'lane_change_state'):
+                 'early_gap_plan', 'lane_task_rank', 'lane_change_blocker', 'lane_change_state',
+                 'lane_change_ready'):
         record.pop(name, None)
     record['lane_change_reservation_state'] = 'aborted'
 

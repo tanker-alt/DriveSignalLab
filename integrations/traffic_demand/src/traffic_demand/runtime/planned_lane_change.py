@@ -1,4 +1,5 @@
 """Request necessary TM lane changes in legal free gaps, without spline timing."""
+from functools import partial
 import math
 from .lane_change_coordinator import has_priority, intent, rear_braking_metrics
 from .frame_state import observed, SpeedCommands, bounds, speed_limit, box_center_world
@@ -20,6 +21,7 @@ def set_speed(tm, actor, target_speed, reduction=0):
 def update_occupancy(record, waypoint, now):
     if waypoint is None or waypoint.is_junction:
         record.pop('sweep_occupancy', None)
+        record.pop('lateral_contained', None)
         return
     actor = record['actor']
     location = observed(record, 'location')
@@ -37,6 +39,7 @@ def update_occupancy(record, waypoint, now):
     velocity = observed(record, 'velocity')
     lateral_speed = abs(velocity.x*forward.y-velocity.y*forward.x)
     contained = abs(lateral)+width <= waypoint.lane_width/2-.15
+    record['lateral_contained'] = contained
     stable = contained and yaw < 3 and lateral_speed < .15
     if stable:
         record.setdefault('lateral_stable_since', now)
@@ -114,7 +117,7 @@ def _waiting(record, now, log):
 
 
 def request_change(record, waypoint, active, tm, now, target_speed, log, carla,
-                   speed_reduction_pct=15):
+                   speed_reduction_pct=15, ready_requests=None):
     monitor = record['progress']
     if waypoint is None or waypoint.is_junction or monitor.stage_index < 0:
         record.pop('gap_assist_request', None)
@@ -187,7 +190,7 @@ def request_change(record, waypoint, active, tm, now, target_speed, log, carla,
                 return
             # No observed lateral motion: keep checking legal gaps and the
             # road-end guard. A sent command is NOT an execution confirmation.
-            if now-pending['time'] >= 10:
+            if now-pending['time'] >= 10 and not record.get('lane_task_control_active'):
                 log.event(now, 'lane_change_request_expired', vehicle_id=record['row']['vehicle_id'],
                           road_id=pending['road'], target_lane=pending['target'])
                 record['last_request_s'] = pending['time']
@@ -244,28 +247,6 @@ def request_change(record, waypoint, active, tm, now, target_speed, log, carla,
     proposed = intent(record, waypoint.road_id, waypoint.lane_id, target, now)
     record['lane_change_intent'] = proposed
     record.setdefault('lane_change_reservation_state', 'requested')
-    priority, competing_record = has_priority(record, active, proposed, now)
-    if not priority:
-        record['speed_reason'] = 'priority_yield'
-        _waiting(record, now, log)
-        reason = 'yielding_right_priority'
-        set_speed(tm, actor, target_speed, speed_reduction_pct)
-        if (record.get('lane_task_rank') is not None and remaining>60 and
-                not record.get('lane_change_request',{}).get('started') and
-                not record.get('sweep_occupancy')):
-            own_limit=speed_limit(record) if target_speed is None else target_speed
-            set_speed(tm,actor,own_limit,40)
-            record['speed_reason']='task_owner_yield'
-        record['lane_change_waiting'] = True
-        blocker = competing_record.get('row', {}).get('vehicle_id') if competing_record else None
-        record['lane_change_blocker'] = blocker
-        state = (monitor.stage_index, target, reason)
-        if record.get('lane_change_state') != state:
-            record['lane_change_state'] = state
-            log.event(now, 'planned_lane_change_state', vehicle_id=record['row']['vehicle_id'],
-                      road_id=waypoint.road_id, target_lane=target, reason=reason,
-                      remaining_road_m=remaining, blocking_vehicle_id=blocker)
-        return
     if target == waypoint.lane_id:
         return
     # Recompute the persistent policy even after an old zero-speed hold.
@@ -273,6 +254,7 @@ def request_change(record, waypoint, active, tm, now, target_speed, log, carla,
     set_speed(tm, actor, target_speed, speed_reduction_pct)
     record['lane_change_speed_limited'] = True
     location = observed(record, 'location')
+    velocity = observed(record, 'velocity')
     yaw_error = abs((observed(record, 'transform').rotation.yaw-waypoint.transform.rotation.yaw+180)%360-180)
     if now >= record.get('window_check_after', -1):
         velocity = observed(record, 'velocity')
@@ -287,20 +269,27 @@ def request_change(record, waypoint, active, tm, now, target_speed, log, carla,
     reason = 'stabilizing_in_source_lane'
     blocker = None
     direction = None
+    neighbor = forward = None
     if location.distance(waypoint.transform.location) < .5 and yaw_error < 3:
-        reason = 'marking_or_neighbor_not_permitted'
+        reason = 'adjacent_lane_unavailable'
         for side, right in [('Left', False), ('Right', True)]:
             neighbor = waypoint.get_left_lane() if side == 'Left' else waypoint.get_right_lane()
             if (neighbor is None or neighbor.lane_id != target or neighbor.road_id != waypoint.road_id
-                    or neighbor.lane_type != carla.LaneType.Driving or neighbor.is_junction
-                    or not int(waypoint.lane_change) & int(getattr(carla.LaneChange, side))):
+                    or neighbor.lane_type != carla.LaneType.Driving or neighbor.is_junction):
                 continue
             forward = waypoint.transform.get_forward_vector()
             other_forward = neighbor.transform.get_forward_vector()
             if forward.x*other_forward.x+forward.y*other_forward.y < .99:
                 continue
+            if not int(waypoint.lane_change) & int(getattr(carla.LaneChange, side)):
+                reason = 'marking_not_permitted'
+                break
+            if record.get('lane_task_rank') is not None:
+                slow = math.hypot(velocity.x, velocity.y) <= 4
+                if remaining < (20 if slow else 45):
+                    reason = 'insufficient_execution_length'
+                    break
             reason = 'target_lane_gap'
-            velocity = observed(record, 'velocity')
             safe = True
             radius = 2*(math.hypot(velocity.x, velocity.y)+getattr(active, 'max_speed', 30))+20
             candidates = active.neighbors(record, radius) if hasattr(active, 'neighbors') else active.values()
@@ -393,6 +382,47 @@ def request_change(record, waypoint, active, tm, now, target_speed, log, carla,
                 direction = right
                 reason = 'requested'
             break
+    if direction is None:
+        record.pop('lane_change_ready', None)
+    else:
+        record['lane_change_ready'] = (waypoint.road_id, waypoint.lane_id, target, now)
+        proposed['require_ready_contenders'] = True
+    complete = partial(_complete_request, record, waypoint, tm, now, target_speed, log,
+                       speed_reduction_pct, remaining, target, location, yaw_error,
+                       neighbor, forward, direction, reason, blocker)
+    if direction is None:
+        complete((True, None))
+    elif ready_requests is None:
+        complete(has_priority(record, active, proposed, now))
+    else:
+        ready_requests.append((record, proposed, complete))
+
+
+def request_lane_changes(records, frame, tm, now, target_speed, log, carla, speed_reduction_pct):
+    """Publish gap checks and decide priority before submitting any new claim."""
+    ready_requests = []
+    for record in records:
+        if not record.get('frame_invalid'):
+            request_change(record, record.get('frame_waypoint'), frame, tm, now, target_speed, log, carla,
+                           speed_reduction_pct, ready_requests)
+    decisions = [(complete, has_priority(record, frame, proposed, now))
+                 for record, proposed, complete in ready_requests]
+    for complete, decision in decisions:
+        complete(decision)
+
+
+def _complete_request(record, waypoint, tm, now, target_speed, log, speed_reduction_pct,
+                      remaining, target, location, yaw_error, neighbor, forward,
+                      direction, reason, blocker, decision):
+    priority, competitor = decision
+    if not priority:
+        direction = None
+        reason = 'yielding_right_priority'
+        blocker = competitor.get('row', {}).get('vehicle_id')
+        record['speed_reason'] = 'priority_yield'
+        record['lane_change_waiting'] = True
+    actor = record['actor']
+    monitor = record['progress']
     record['lane_change_blocker'] = blocker
     record['gap_assist_request'] = (dict(road=waypoint.road_id, source=waypoint.lane_id, target=target)
                                     if reason in ('target_lane_gap', 'source_lane_gap', 'rear_braking_risk') else None)
@@ -413,7 +443,7 @@ def request_change(record, waypoint, active, tm, now, target_speed, log, carla,
              now-pending['time'] >= 10)
     if direction is not None:
         record['lane_change_waiting'] = False
-    if direction is not None and retry:
+    if direction is not None and retry and not record.get('lane_task_control_active'):
         record['lane_change_sequence'] = record.get('lane_change_sequence', 0)+1
         if tm.force_lane_change(actor, direction) is False:
             record.pop('lane_change_request', None)
@@ -467,7 +497,7 @@ def request_change(record, waypoint, active, tm, now, target_speed, log, carla,
         record['speed_reason'] = 'road_end_hold'
         set_speed(tm, actor, 0)
         record['lane_change_waiting'] = True
-    elif reason == 'marking_or_neighbor_not_permitted':
+    elif reason in ('adjacent_lane_unavailable', 'marking_not_permitted', 'insufficient_execution_length'):
         # Keep an explicit bounded failure clock, without creating a stationary
         # obstacle while waiting for a permanently forbidden lateral edge.
         record['lane_change_waiting'] = True
@@ -549,6 +579,14 @@ def guard_sweeps(active, tm, now, target_speed, log):
         executing = record.get('lane_change_reservation_state') == 'executing'
         request = (record.get('lane_change_request', {}) if executing else
                    record.get('gap_assist_request') or {})
+        task_control = record.get('lane_task_control') or {}
+        if executing and (record.get('lane_task_source_cleared')
+                          or (record.get('lane_task_control_active') and task_control.get('returning_to_source')
+                              and record.get('lateral_contained')
+                              and record.get('last_lane') == (request.get('road'), request.get('source')))):
+            # Final heading alignment uses the target lane only. The source
+            # lane can resume once the body and remaining path have cleared it.
+            continue
         if request.get('source') is None and occupancy and len(occupancy['lanes']) > 1:
             request = dict(road=occupancy['road'], source=occupancy['lanes'][0], target=occupancy['lanes'][-1])
             executing = True

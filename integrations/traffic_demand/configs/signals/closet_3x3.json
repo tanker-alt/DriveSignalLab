@@ -1,0 +1,1577 @@
+{
+  "conflict_safety_certified": false,
+  "dynamic_validated": false,
+  "map_sha256": "1c9ad688855a3ad2bb3b53983b8e8d54b7a951d5bf4e9e917ae0b6560d744815",
+  "plan_sha256": "41cf4c633aa9c3e19818a283b42e3e6924e32866649781e3093b24e23566923a",
+  "schema_version": "traffic_demand.network_signals.1",
+  "signals": {
+    "1021": {
+      "junction_id": 10,
+      "lane_id": -1,
+      "road_id": 2
+    },
+    "1022": {
+      "junction_id": 10,
+      "lane_id": -2,
+      "road_id": 2
+    },
+    "1031": {
+      "junction_id": 10,
+      "lane_id": -1,
+      "road_id": 3
+    },
+    "1032": {
+      "junction_id": 10,
+      "lane_id": -2,
+      "road_id": 3
+    },
+    "1041": {
+      "junction_id": 10,
+      "lane_id": -1,
+      "road_id": 4
+    },
+    "1042": {
+      "junction_id": 10,
+      "lane_id": -2,
+      "road_id": 4
+    },
+    "11011": {
+      "junction_id": 10010,
+      "lane_id": -1,
+      "road_id": 10001
+    },
+    "11012": {
+      "junction_id": 10010,
+      "lane_id": -2,
+      "road_id": 10001
+    },
+    "11021": {
+      "junction_id": 10010,
+      "lane_id": -1,
+      "road_id": 10002
+    },
+    "11022": {
+      "junction_id": 10010,
+      "lane_id": -2,
+      "road_id": 10002
+    },
+    "11041": {
+      "junction_id": 10010,
+      "lane_id": -1,
+      "road_id": 10004
+    },
+    "11042": {
+      "junction_id": 10010,
+      "lane_id": -2,
+      "road_id": 10004
+    },
+    "21021": {
+      "junction_id": 20010,
+      "lane_id": -1,
+      "road_id": 20002
+    },
+    "21022": {
+      "junction_id": 20010,
+      "lane_id": -2,
+      "road_id": 20002
+    },
+    "21031": {
+      "junction_id": 20010,
+      "lane_id": -1,
+      "road_id": 20003
+    },
+    "21032": {
+      "junction_id": 20010,
+      "lane_id": -2,
+      "road_id": 20003
+    },
+    "21041": {
+      "junction_id": 20010,
+      "lane_id": -1,
+      "road_id": 20004
+    },
+    "21042": {
+      "junction_id": 20010,
+      "lane_id": -2,
+      "road_id": 20004
+    },
+    "31021": {
+      "junction_id": 30010,
+      "lane_id": -1,
+      "road_id": 30002
+    },
+    "31022": {
+      "junction_id": 30010,
+      "lane_id": -2,
+      "road_id": 30002
+    },
+    "31031": {
+      "junction_id": 30010,
+      "lane_id": -1,
+      "road_id": 30003
+    },
+    "31032": {
+      "junction_id": 30010,
+      "lane_id": -2,
+      "road_id": 30003
+    },
+    "31041": {
+      "junction_id": 30010,
+      "lane_id": -1,
+      "road_id": 30004
+    },
+    "31042": {
+      "junction_id": 30010,
+      "lane_id": -2,
+      "road_id": 30004
+    },
+    "41011": {
+      "junction_id": 40010,
+      "lane_id": -1,
+      "road_id": 40001
+    },
+    "41012": {
+      "junction_id": 40010,
+      "lane_id": -2,
+      "road_id": 40001
+    },
+    "41021": {
+      "junction_id": 40010,
+      "lane_id": -1,
+      "road_id": 40002
+    },
+    "41022": {
+      "junction_id": 40010,
+      "lane_id": -2,
+      "road_id": 40002
+    },
+    "41031": {
+      "junction_id": 40010,
+      "lane_id": -1,
+      "road_id": 40003
+    },
+    "41032": {
+      "junction_id": 40010,
+      "lane_id": -2,
+      "road_id": 40003
+    },
+    "51011": {
+      "junction_id": 50010,
+      "lane_id": -1,
+      "road_id": 50001
+    },
+    "51012": {
+      "junction_id": 50010,
+      "lane_id": -2,
+      "road_id": 50001
+    },
+    "51021": {
+      "junction_id": 50010,
+      "lane_id": -1,
+      "road_id": 50002
+    },
+    "51022": {
+      "junction_id": 50010,
+      "lane_id": -2,
+      "road_id": 50002
+    },
+    "51041": {
+      "junction_id": 50010,
+      "lane_id": -1,
+      "road_id": 50004
+    },
+    "51042": {
+      "junction_id": 50010,
+      "lane_id": -2,
+      "road_id": 50004
+    },
+    "61021": {
+      "junction_id": 60010,
+      "lane_id": -1,
+      "road_id": 60002
+    },
+    "61022": {
+      "junction_id": 60010,
+      "lane_id": -2,
+      "road_id": 60002
+    },
+    "61031": {
+      "junction_id": 60010,
+      "lane_id": -1,
+      "road_id": 60003
+    },
+    "61032": {
+      "junction_id": 60010,
+      "lane_id": -2,
+      "road_id": 60003
+    },
+    "61041": {
+      "junction_id": 60010,
+      "lane_id": -1,
+      "road_id": 60004
+    },
+    "61042": {
+      "junction_id": 60010,
+      "lane_id": -2,
+      "road_id": 60004
+    },
+    "71011": {
+      "junction_id": 70010,
+      "lane_id": -1,
+      "road_id": 70001
+    },
+    "71012": {
+      "junction_id": 70010,
+      "lane_id": -2,
+      "road_id": 70001
+    },
+    "71031": {
+      "junction_id": 70010,
+      "lane_id": -1,
+      "road_id": 70003
+    },
+    "71032": {
+      "junction_id": 70010,
+      "lane_id": -2,
+      "road_id": 70003
+    },
+    "71041": {
+      "junction_id": 70010,
+      "lane_id": -1,
+      "road_id": 70004
+    },
+    "71042": {
+      "junction_id": 70010,
+      "lane_id": -2,
+      "road_id": 70004
+    },
+    "81011": {
+      "junction_id": 80010,
+      "lane_id": -1,
+      "road_id": 80001
+    },
+    "81012": {
+      "junction_id": 80010,
+      "lane_id": -2,
+      "road_id": 80001
+    },
+    "81021": {
+      "junction_id": 80010,
+      "lane_id": -1,
+      "road_id": 80002
+    },
+    "81022": {
+      "junction_id": 80010,
+      "lane_id": -2,
+      "road_id": 80002
+    },
+    "81041": {
+      "junction_id": 80010,
+      "lane_id": -1,
+      "road_id": 80004
+    },
+    "81042": {
+      "junction_id": 80010,
+      "lane_id": -2,
+      "road_id": 80004
+    }
+  },
+  "units": [
+    {
+      "always_green": [
+        "1022",
+        "1032",
+        "1042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        10
+      ],
+      "signal_ids": [
+        "1021",
+        "1022",
+        "1031",
+        "1032",
+        "1041",
+        "1042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "south_Green",
+          "seconds": 12,
+          "states": {
+            "1021": "Green",
+            "1022": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Yellow",
+          "seconds": 3,
+          "states": {
+            "1021": "Yellow",
+            "1022": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "south_Red",
+          "seconds": 2,
+          "states": {
+            "1021": "Red",
+            "1022": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "1021": "Red",
+            "1022": "Green",
+            "1031": "Green",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "1021": "Red",
+            "1022": "Green",
+            "1031": "Yellow",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "1021": "Red",
+            "1022": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "1021": "Red",
+            "1022": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Green",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "1021": "Red",
+            "1022": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Yellow",
+            "1042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "1021": "Red",
+            "1022": "Green",
+            "1031": "Red",
+            "1032": "Green",
+            "1041": "Red",
+            "1042": "Green"
+          }
+        }
+      ],
+      "unit_id": "10"
+    },
+    {
+      "always_green": [
+        "11012",
+        "11022",
+        "11042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        10010
+      ],
+      "signal_ids": [
+        "11011",
+        "11012",
+        "11021",
+        "11022",
+        "11041",
+        "11042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11021": "Red",
+            "11022": "Green",
+            "11041": "Green",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11021": "Red",
+            "11022": "Green",
+            "11041": "Yellow",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11021": "Red",
+            "11022": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Green",
+          "seconds": 12,
+          "states": {
+            "11011": "Green",
+            "11012": "Green",
+            "11021": "Red",
+            "11022": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Yellow",
+          "seconds": 3,
+          "states": {
+            "11011": "Yellow",
+            "11012": "Green",
+            "11021": "Red",
+            "11022": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "west_Red",
+          "seconds": 2,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11021": "Red",
+            "11022": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Green",
+          "seconds": 12,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11021": "Green",
+            "11022": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Yellow",
+          "seconds": 3,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11021": "Yellow",
+            "11022": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "south_Red",
+          "seconds": 2,
+          "states": {
+            "11011": "Red",
+            "11012": "Green",
+            "11021": "Red",
+            "11022": "Green",
+            "11041": "Red",
+            "11042": "Green"
+          }
+        }
+      ],
+      "unit_id": "10010"
+    },
+    {
+      "always_green": [
+        "21022",
+        "21032",
+        "21042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        20010
+      ],
+      "signal_ids": [
+        "21021",
+        "21022",
+        "21031",
+        "21032",
+        "21041",
+        "21042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "south_Green",
+          "seconds": 12,
+          "states": {
+            "21021": "Green",
+            "21022": "Green",
+            "21031": "Red",
+            "21032": "Green",
+            "21041": "Red",
+            "21042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Yellow",
+          "seconds": 3,
+          "states": {
+            "21021": "Yellow",
+            "21022": "Green",
+            "21031": "Red",
+            "21032": "Green",
+            "21041": "Red",
+            "21042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "south_Red",
+          "seconds": 2,
+          "states": {
+            "21021": "Red",
+            "21022": "Green",
+            "21031": "Red",
+            "21032": "Green",
+            "21041": "Red",
+            "21042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "21021": "Red",
+            "21022": "Green",
+            "21031": "Green",
+            "21032": "Green",
+            "21041": "Red",
+            "21042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "21021": "Red",
+            "21022": "Green",
+            "21031": "Yellow",
+            "21032": "Green",
+            "21041": "Red",
+            "21042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "21021": "Red",
+            "21022": "Green",
+            "21031": "Red",
+            "21032": "Green",
+            "21041": "Red",
+            "21042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "21021": "Red",
+            "21022": "Green",
+            "21031": "Red",
+            "21032": "Green",
+            "21041": "Green",
+            "21042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "21021": "Red",
+            "21022": "Green",
+            "21031": "Red",
+            "21032": "Green",
+            "21041": "Yellow",
+            "21042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "21021": "Red",
+            "21022": "Green",
+            "21031": "Red",
+            "21032": "Green",
+            "21041": "Red",
+            "21042": "Green"
+          }
+        }
+      ],
+      "unit_id": "20010"
+    },
+    {
+      "always_green": [
+        "31022",
+        "31032",
+        "31042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        30010
+      ],
+      "signal_ids": [
+        "31021",
+        "31022",
+        "31031",
+        "31032",
+        "31041",
+        "31042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "south_Green",
+          "seconds": 12,
+          "states": {
+            "31021": "Green",
+            "31022": "Green",
+            "31031": "Red",
+            "31032": "Green",
+            "31041": "Red",
+            "31042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Yellow",
+          "seconds": 3,
+          "states": {
+            "31021": "Yellow",
+            "31022": "Green",
+            "31031": "Red",
+            "31032": "Green",
+            "31041": "Red",
+            "31042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "south_Red",
+          "seconds": 2,
+          "states": {
+            "31021": "Red",
+            "31022": "Green",
+            "31031": "Red",
+            "31032": "Green",
+            "31041": "Red",
+            "31042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "31021": "Red",
+            "31022": "Green",
+            "31031": "Green",
+            "31032": "Green",
+            "31041": "Red",
+            "31042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "31021": "Red",
+            "31022": "Green",
+            "31031": "Yellow",
+            "31032": "Green",
+            "31041": "Red",
+            "31042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "31021": "Red",
+            "31022": "Green",
+            "31031": "Red",
+            "31032": "Green",
+            "31041": "Red",
+            "31042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "31021": "Red",
+            "31022": "Green",
+            "31031": "Red",
+            "31032": "Green",
+            "31041": "Green",
+            "31042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "31021": "Red",
+            "31022": "Green",
+            "31031": "Red",
+            "31032": "Green",
+            "31041": "Yellow",
+            "31042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "31021": "Red",
+            "31022": "Green",
+            "31031": "Red",
+            "31032": "Green",
+            "31041": "Red",
+            "31042": "Green"
+          }
+        }
+      ],
+      "unit_id": "30010"
+    },
+    {
+      "always_green": [
+        "41012",
+        "41022",
+        "41032"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        40010
+      ],
+      "signal_ids": [
+        "41011",
+        "41012",
+        "41021",
+        "41022",
+        "41031",
+        "41032"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "west_Green",
+          "seconds": 12,
+          "states": {
+            "41011": "Green",
+            "41012": "Green",
+            "41021": "Red",
+            "41022": "Green",
+            "41031": "Red",
+            "41032": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Yellow",
+          "seconds": 3,
+          "states": {
+            "41011": "Yellow",
+            "41012": "Green",
+            "41021": "Red",
+            "41022": "Green",
+            "41031": "Red",
+            "41032": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "west_Red",
+          "seconds": 2,
+          "states": {
+            "41011": "Red",
+            "41012": "Green",
+            "41021": "Red",
+            "41022": "Green",
+            "41031": "Red",
+            "41032": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Green",
+          "seconds": 12,
+          "states": {
+            "41011": "Red",
+            "41012": "Green",
+            "41021": "Green",
+            "41022": "Green",
+            "41031": "Red",
+            "41032": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Yellow",
+          "seconds": 3,
+          "states": {
+            "41011": "Red",
+            "41012": "Green",
+            "41021": "Yellow",
+            "41022": "Green",
+            "41031": "Red",
+            "41032": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "south_Red",
+          "seconds": 2,
+          "states": {
+            "41011": "Red",
+            "41012": "Green",
+            "41021": "Red",
+            "41022": "Green",
+            "41031": "Red",
+            "41032": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "41011": "Red",
+            "41012": "Green",
+            "41021": "Red",
+            "41022": "Green",
+            "41031": "Green",
+            "41032": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "41011": "Red",
+            "41012": "Green",
+            "41021": "Red",
+            "41022": "Green",
+            "41031": "Yellow",
+            "41032": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "41011": "Red",
+            "41012": "Green",
+            "41021": "Red",
+            "41022": "Green",
+            "41031": "Red",
+            "41032": "Green"
+          }
+        }
+      ],
+      "unit_id": "40010"
+    },
+    {
+      "always_green": [
+        "51012",
+        "51022",
+        "51042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        50010
+      ],
+      "signal_ids": [
+        "51011",
+        "51012",
+        "51021",
+        "51022",
+        "51041",
+        "51042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51021": "Red",
+            "51022": "Green",
+            "51041": "Green",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51021": "Red",
+            "51022": "Green",
+            "51041": "Yellow",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51021": "Red",
+            "51022": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Green",
+          "seconds": 12,
+          "states": {
+            "51011": "Green",
+            "51012": "Green",
+            "51021": "Red",
+            "51022": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Yellow",
+          "seconds": 3,
+          "states": {
+            "51011": "Yellow",
+            "51012": "Green",
+            "51021": "Red",
+            "51022": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "west_Red",
+          "seconds": 2,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51021": "Red",
+            "51022": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Green",
+          "seconds": 12,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51021": "Green",
+            "51022": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Yellow",
+          "seconds": 3,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51021": "Yellow",
+            "51022": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "south_Red",
+          "seconds": 2,
+          "states": {
+            "51011": "Red",
+            "51012": "Green",
+            "51021": "Red",
+            "51022": "Green",
+            "51041": "Red",
+            "51042": "Green"
+          }
+        }
+      ],
+      "unit_id": "50010"
+    },
+    {
+      "always_green": [
+        "61022",
+        "61032",
+        "61042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        60010
+      ],
+      "signal_ids": [
+        "61021",
+        "61022",
+        "61031",
+        "61032",
+        "61041",
+        "61042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "south_Green",
+          "seconds": 12,
+          "states": {
+            "61021": "Green",
+            "61022": "Green",
+            "61031": "Red",
+            "61032": "Green",
+            "61041": "Red",
+            "61042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Yellow",
+          "seconds": 3,
+          "states": {
+            "61021": "Yellow",
+            "61022": "Green",
+            "61031": "Red",
+            "61032": "Green",
+            "61041": "Red",
+            "61042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "south_Red",
+          "seconds": 2,
+          "states": {
+            "61021": "Red",
+            "61022": "Green",
+            "61031": "Red",
+            "61032": "Green",
+            "61041": "Red",
+            "61042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "61021": "Red",
+            "61022": "Green",
+            "61031": "Green",
+            "61032": "Green",
+            "61041": "Red",
+            "61042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "61021": "Red",
+            "61022": "Green",
+            "61031": "Yellow",
+            "61032": "Green",
+            "61041": "Red",
+            "61042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "61021": "Red",
+            "61022": "Green",
+            "61031": "Red",
+            "61032": "Green",
+            "61041": "Red",
+            "61042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "61021": "Red",
+            "61022": "Green",
+            "61031": "Red",
+            "61032": "Green",
+            "61041": "Green",
+            "61042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "61021": "Red",
+            "61022": "Green",
+            "61031": "Red",
+            "61032": "Green",
+            "61041": "Yellow",
+            "61042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "61021": "Red",
+            "61022": "Green",
+            "61031": "Red",
+            "61032": "Green",
+            "61041": "Red",
+            "61042": "Green"
+          }
+        }
+      ],
+      "unit_id": "60010"
+    },
+    {
+      "always_green": [
+        "71012",
+        "71032",
+        "71042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        70010
+      ],
+      "signal_ids": [
+        "71011",
+        "71012",
+        "71031",
+        "71032",
+        "71041",
+        "71042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "east_Green",
+          "seconds": 12,
+          "states": {
+            "71011": "Red",
+            "71012": "Green",
+            "71031": "Green",
+            "71032": "Green",
+            "71041": "Red",
+            "71042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "east_Yellow",
+          "seconds": 3,
+          "states": {
+            "71011": "Red",
+            "71012": "Green",
+            "71031": "Yellow",
+            "71032": "Green",
+            "71041": "Red",
+            "71042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "east_Red",
+          "seconds": 2,
+          "states": {
+            "71011": "Red",
+            "71012": "Green",
+            "71031": "Red",
+            "71032": "Green",
+            "71041": "Red",
+            "71042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "71011": "Red",
+            "71012": "Green",
+            "71031": "Red",
+            "71032": "Green",
+            "71041": "Green",
+            "71042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "71011": "Red",
+            "71012": "Green",
+            "71031": "Red",
+            "71032": "Green",
+            "71041": "Yellow",
+            "71042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "71011": "Red",
+            "71012": "Green",
+            "71031": "Red",
+            "71032": "Green",
+            "71041": "Red",
+            "71042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Green",
+          "seconds": 12,
+          "states": {
+            "71011": "Green",
+            "71012": "Green",
+            "71031": "Red",
+            "71032": "Green",
+            "71041": "Red",
+            "71042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Yellow",
+          "seconds": 3,
+          "states": {
+            "71011": "Yellow",
+            "71012": "Green",
+            "71031": "Red",
+            "71032": "Green",
+            "71041": "Red",
+            "71042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "west_Red",
+          "seconds": 2,
+          "states": {
+            "71011": "Red",
+            "71012": "Green",
+            "71031": "Red",
+            "71032": "Green",
+            "71041": "Red",
+            "71042": "Green"
+          }
+        }
+      ],
+      "unit_id": "70010"
+    },
+    {
+      "always_green": [
+        "81012",
+        "81022",
+        "81042"
+      ],
+      "initial_all_red_s": 2,
+      "kind": "t",
+      "max_clearance_wait_s": 60,
+      "nominal_cycle_s": 51,
+      "offset_s": 0,
+      "physical_junction_ids": [
+        80010
+      ],
+      "signal_ids": [
+        "81011",
+        "81012",
+        "81021",
+        "81022",
+        "81041",
+        "81042"
+      ],
+      "source_policy": "three approaches; outermost lane always green; occupancy clearance",
+      "stages": [
+        {
+          "clearance": false,
+          "name": "north_Green",
+          "seconds": 12,
+          "states": {
+            "81011": "Red",
+            "81012": "Green",
+            "81021": "Red",
+            "81022": "Green",
+            "81041": "Green",
+            "81042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "north_Yellow",
+          "seconds": 3,
+          "states": {
+            "81011": "Red",
+            "81012": "Green",
+            "81021": "Red",
+            "81022": "Green",
+            "81041": "Yellow",
+            "81042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "north_Red",
+          "seconds": 2,
+          "states": {
+            "81011": "Red",
+            "81012": "Green",
+            "81021": "Red",
+            "81022": "Green",
+            "81041": "Red",
+            "81042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Green",
+          "seconds": 12,
+          "states": {
+            "81011": "Green",
+            "81012": "Green",
+            "81021": "Red",
+            "81022": "Green",
+            "81041": "Red",
+            "81042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "west_Yellow",
+          "seconds": 3,
+          "states": {
+            "81011": "Yellow",
+            "81012": "Green",
+            "81021": "Red",
+            "81022": "Green",
+            "81041": "Red",
+            "81042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "west_Red",
+          "seconds": 2,
+          "states": {
+            "81011": "Red",
+            "81012": "Green",
+            "81021": "Red",
+            "81022": "Green",
+            "81041": "Red",
+            "81042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Green",
+          "seconds": 12,
+          "states": {
+            "81011": "Red",
+            "81012": "Green",
+            "81021": "Green",
+            "81022": "Green",
+            "81041": "Red",
+            "81042": "Green"
+          }
+        },
+        {
+          "clearance": false,
+          "name": "south_Yellow",
+          "seconds": 3,
+          "states": {
+            "81011": "Red",
+            "81012": "Green",
+            "81021": "Yellow",
+            "81022": "Green",
+            "81041": "Red",
+            "81042": "Green"
+          }
+        },
+        {
+          "clearance": true,
+          "name": "south_Red",
+          "seconds": 2,
+          "states": {
+            "81011": "Red",
+            "81012": "Green",
+            "81021": "Red",
+            "81022": "Green",
+            "81041": "Red",
+            "81042": "Green"
+          }
+        }
+      ],
+      "unit_id": "80010"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
+diff --git a/traffic_efficiency.py b/traffic_efficiency.py
+index ac37ba0..ff14af8 100644
 --- a/traffic_efficiency.py
 +++ b/traffic_efficiency.py
-@@ -6,5 +6,12 @@
+@@ -6,5 +6,12 @@ from collections import deque
  class TrafficEfficiency:
 -    def __init__(self, lines=(), approach_ids=(), window_seconds=60.):
 +    def __init__(self, lines=(), approach_ids=(), window_seconds=None):
@@ -15,11 +17,11 @@
 +        self.network_mode=bool(network)
 +        self.exits=network or {line['id'] for line in lines if line.get('enabled') and line.get('kind')=='exit'}
          self.approach_ids=set(approach_ids)
-@@ -16,2 +23,3 @@
+@@ -16,2 +23,3 @@ class TrafficEfficiency:
          self.queue_integral=self.queue_seconds=0.;self.invalid_queue_frames=0;self.boundary_frames=0
 +        self.junction_integrals={};self.junction_seconds={};self.junction_invalid={};self._junction_previous={}
          self.queue_max=None
-@@ -53,2 +61,26 @@
+@@ -53,2 +61,25 @@ class TrafficEfficiency:
          total=sum(values) if complete else None
 +        # Preserve per-junction queue values.  The semantic layer supplies
 +        # ``junction_id`` on each approach; legacy inputs remain one group.
@@ -28,6 +30,7 @@
 +        for a in approaches:
 +            if explicit_junctions:
 +                groups.setdefault(str(a.get('junction_id','default')), []).append(a)
++        current_junction_totals = {}
 +        for jid, members in groups.items():
 +            valid=[a.get('queue_length_m') for a in members if a.get('metric_status')=='valid' and isinstance(a.get('queue_length_m'),(int,float)) and math.isfinite(a.get('queue_length_m')) and a.get('queue_length_m')>=0]
 +            ok=len(valid)==len(members) and bool(members)
@@ -35,35 +38,33 @@
 +                self.junction_invalid[jid]=self.junction_invalid.get(jid,0)+1
 +                continue
 +            value=sum(valid)
-+            if contiguous and self.junction_seconds.get(jid,0)>0:
-+                prev=self._junction_previous.get(jid)
-+                if prev is not None:
-+                    self.junction_integrals[jid]=self.junction_integrals.get(jid,0.)+(prev+value)*.5*(now-self.now)
-+                    self.junction_seconds[jid]+=now-self.now
-+            elif jid not in self.junction_seconds:
-+                self.junction_seconds[jid]=0.
-+            self._junction_previous[jid]=value
-+            if contiguous and self.junction_seconds.get(jid,0)==0 and self.frame is not None:
-+                self.junction_seconds[jid]+=now-self.now
++            self.junction_seconds.setdefault(jid, 0.)
++            current_junction_totals[jid] = value
++            previous = self._junction_previous.get(jid)
++            if contiguous and previous is not None:
++                elapsed = now - self.now
++                self.junction_integrals[jid] = self.junction_integrals.get(jid, 0.) + (previous + value) * .5 * elapsed
++                self.junction_seconds[jid] += elapsed
++        self._junction_previous = current_junction_totals
          if total is None:self.invalid_queue_frames+=1
-@@ -77,2 +109,4 @@
+@@ -77,2 +108,4 @@ class TrafficEfficiency:
              if trip not in paired:excluded[trip.get('reason','invalid_duration')]=excluded.get(trip.get('reason','invalid_duration'),0)+1
 +        by_junction={jid:dict(value=(self.junction_integrals.get(jid,0.)/secs if secs else None),unit='m',covered_seconds=secs,invalid_frames=self.junction_invalid.get(jid,0)) for jid,secs in self.junction_seconds.items()}
 +        junction_values=[v['value'] for v in by_junction.values() if v['value'] is not None]
          return dict(travel_time=dict(value=sum(values)/len(values) if values else None,unit='s',
-@@ -81,3 +115,3 @@
+@@ -81,3 +114,3 @@ class TrafficEfficiency:
              definition='complete arrival-exit actor-origin visits; all vehicles; incomplete visits excluded, not zero'),
 -            queue=dict(value=self.queue_integral/self.queue_seconds if self.queue_seconds else None,unit='m',
 +            queue=dict(value=sum(junction_values)/len(junction_values) if junction_values else (self.queue_integral/self.queue_seconds if self.queue_seconds else None),unit='m',
                  definition='time mean of sum of all configured approach queue lengths; complete simultaneous coverage only',
-@@ -86,4 +120,5 @@
+@@ -86,4 +119,5 @@ class TrafficEfficiency:
                  invalid_frames=self.invalid_queue_frames,boundary_reached_frames=self.boundary_frames,
 +                by_junction=by_junction,aggregation='mean_of_junction_means' if junction_values else 'legacy_total',
                  boundary_status='observed_queue_may_be_truncated' if self.boundary_frames else 'no_observed_boundary_contact_not_proof_of_no_overflow'),
 -            throughput=dict(value=self.total if self.exits else None,unit='crossings',exit_line_ids=sorted(self.exits),
 +            throughput=dict(value=(len(self.unique) if self.network_mode else self.total) if self.exits else None,unit='vehicles' if self.network_mode else 'crossings',exit_line_ids=sorted(self.exits),
                  by_exit=self.by_line,unique_vehicle_count=len(self.unique) if self.exits else None,
-@@ -95,2 +130,3 @@
+@@ -95,2 +129,3 @@ class TrafficEfficiency:
                  complete_window_rate_veh_per_hour=len(self.crossings)*3600/self.window if complete_window and self.exits else None,
 -                definition='unique per-vehicle exit crossing within each frame; repeated visits counted; ambiguous multiple exits excluded'))
 \ No newline at end of file

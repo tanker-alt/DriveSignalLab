@@ -46,6 +46,14 @@ def has_priority(record, active, proposed, now):
         found, request = competing(record, {id(other): other}, proposed, now)
         if found is None:
             continue
+        if proposed.get('require_ready_contenders'):
+            claim = other.get('lane_change_request') or {}
+            if (claim.get('road') == request['road'] and claim.get('target') == request['target']
+                    and (claim.get('started') or now - claim.get('time', -100) < 10)):
+                return False, other
+            ready = other.get('lane_change_ready') or (None, None, None, -100)
+            if ready[:3] != (request['road'], request['source'], request['target']) or now - ready[3] > .45:
+                continue
         # Experimental road-task ownership: one winner retains precedence
         # across its adjacent moves. Never overrides occupied-space checks.
         own_task=record.get('lane_task_rank')

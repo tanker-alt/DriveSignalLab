@@ -1,0 +1,1890 @@
+{
+  "config": {
+    "arm_length_m": 150.0,
+    "arm_turns": {
+      "east": [
+        [
+          "left"
+        ],
+        [
+          "straight"
+        ]
+      ],
+      "south": [
+        [
+          "left"
+        ],
+        [
+          "right"
+        ]
+      ],
+      "west": [
+        [
+          "straight"
+        ],
+        [
+          "right"
+        ]
+      ]
+    },
+    "columns": 3,
+    "corner_radius_m": 12.0,
+    "curb_height_m": 0.15,
+    "curb_width_m": 0.2,
+    "incoming_lanes": 2,
+    "junction_radius_m": 19.0,
+    "lane_width_m": 3.5,
+    "missing_arm": "north",
+    "missing_arms": {
+      "0,0": "west",
+      "0,1": "east",
+      "0,2": "west",
+      "1,0": "west",
+      "1,1": "north",
+      "1,2": "east",
+      "2,0": "west",
+      "2,1": "south",
+      "2,2": "east"
+    },
+    "name": "closet_3×3",
+    "random_missing_arms": false,
+    "road_class": "urban_uniform",
+    "roadside_props": false,
+    "rows": 3,
+    "seed": 20261030,
+    "shoulder_enabled": false,
+    "shoulder_width_m": 0.0,
+    "sidewalk_width_m": 2.0,
+    "spacing_m": 300,
+    "standard_profile": "urban_cross3_v1",
+    "type": "t"
+  },
+  "coordinate_system": "OpenDRIVE XY; CARLA flips Y",
+  "junctions": [
+    {
+      "arms": {
+        "east": 3,
+        "north": 4,
+        "south": 2
+      },
+      "center": [
+        0,
+        0
+      ],
+      "id": 10,
+      "lengths": [
+        150.0,
+        131.0,
+        131.0
+      ],
+      "missing_arm": "west",
+      "roads": [
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "arms": {
+        "north": 10004,
+        "south": 10002,
+        "west": 10001
+      },
+      "center": [
+        300,
+        0
+      ],
+      "id": 10010,
+      "lengths": [
+        131.0,
+        150.0,
+        131.0
+      ],
+      "missing_arm": "east",
+      "roads": [
+        10001,
+        10002,
+        10004
+      ]
+    },
+    {
+      "arms": {
+        "east": 20003,
+        "north": 20004,
+        "south": 20002
+      },
+      "center": [
+        600,
+        0
+      ],
+      "id": 20010,
+      "lengths": [
+        150.0,
+        150.0,
+        131.0
+      ],
+      "missing_arm": "west",
+      "roads": [
+        20002,
+        20003,
+        20004
+      ]
+    },
+    {
+      "arms": {
+        "east": 30003,
+        "north": 30004,
+        "south": 30002
+      },
+      "center": [
+        0,
+        300
+      ],
+      "id": 30010,
+      "lengths": [
+        131.0,
+        131.0,
+        131.0
+      ],
+      "missing_arm": "west",
+      "roads": [
+        30002,
+        30003,
+        30004
+      ]
+    },
+    {
+      "arms": {
+        "east": 40003,
+        "south": 40002,
+        "west": 40001
+      },
+      "center": [
+        300,
+        300
+      ],
+      "id": 40010,
+      "lengths": [
+        131.0,
+        131.0,
+        131.0
+      ],
+      "missing_arm": "north",
+      "roads": [
+        40001,
+        40002,
+        40003
+      ]
+    },
+    {
+      "arms": {
+        "north": 50004,
+        "south": 50002,
+        "west": 50001
+      },
+      "center": [
+        600,
+        300
+      ],
+      "id": 50010,
+      "lengths": [
+        131.0,
+        131.0,
+        131.0
+      ],
+      "missing_arm": "east",
+      "roads": [
+        50001,
+        50002,
+        50004
+      ]
+    },
+    {
+      "arms": {
+        "east": 60003,
+        "north": 60004,
+        "south": 60002
+      },
+      "center": [
+        0,
+        600
+      ],
+      "id": 60010,
+      "lengths": [
+        131.0,
+        131.0,
+        150.0
+      ],
+      "missing_arm": "west",
+      "roads": [
+        60002,
+        60003,
+        60004
+      ]
+    },
+    {
+      "arms": {
+        "east": 70003,
+        "north": 70004,
+        "west": 70001
+      },
+      "center": [
+        300,
+        600
+      ],
+      "id": 70010,
+      "lengths": [
+        131.0,
+        131.0,
+        150.0
+      ],
+      "missing_arm": "south",
+      "roads": [
+        70001,
+        70003,
+        70004
+      ]
+    },
+    {
+      "arms": {
+        "north": 80004,
+        "south": 80002,
+        "west": 80001
+      },
+      "center": [
+        600,
+        600
+      ],
+      "id": 80010,
+      "lengths": [
+        131.0,
+        131.0,
+        150.0
+      ],
+      "missing_arm": "east",
+      "roads": [
+        80001,
+        80002,
+        80004
+      ]
+    }
+  ],
+  "movements": [
+    {
+      "junction_id": 10,
+      "lane": -1,
+      "movement": "straight",
+      "road": 2,
+      "target_lane": 1,
+      "target_road": 4
+    },
+    {
+      "junction_id": 10,
+      "lane": -2,
+      "movement": "right",
+      "road": 2,
+      "target_lane": 2,
+      "target_road": 3
+    },
+    {
+      "junction_id": 10,
+      "lane": -1,
+      "movement": "left",
+      "road": 3,
+      "target_lane": 1,
+      "target_road": 2
+    },
+    {
+      "junction_id": 10,
+      "lane": -2,
+      "movement": "right",
+      "road": 3,
+      "target_lane": 2,
+      "target_road": 4
+    },
+    {
+      "junction_id": 10,
+      "lane": -1,
+      "movement": "left",
+      "road": 4,
+      "target_lane": 1,
+      "target_road": 3
+    },
+    {
+      "junction_id": 10,
+      "lane": -2,
+      "movement": "straight",
+      "road": 4,
+      "target_lane": 2,
+      "target_road": 2
+    },
+    {
+      "junction_id": 10010,
+      "lane": -1,
+      "movement": "left",
+      "road": 10001,
+      "target_lane": 1,
+      "target_road": 10004
+    },
+    {
+      "junction_id": 10010,
+      "lane": -2,
+      "movement": "right",
+      "road": 10001,
+      "target_lane": 2,
+      "target_road": 10002
+    },
+    {
+      "junction_id": 10010,
+      "lane": -1,
+      "movement": "left",
+      "road": 10002,
+      "target_lane": 1,
+      "target_road": 10001
+    },
+    {
+      "junction_id": 10010,
+      "lane": -2,
+      "movement": "straight",
+      "road": 10002,
+      "target_lane": 2,
+      "target_road": 10004
+    },
+    {
+      "junction_id": 10010,
+      "lane": -1,
+      "movement": "straight",
+      "road": 10004,
+      "target_lane": 1,
+      "target_road": 10002
+    },
+    {
+      "junction_id": 10010,
+      "lane": -2,
+      "movement": "right",
+      "road": 10004,
+      "target_lane": 2,
+      "target_road": 10001
+    },
+    {
+      "junction_id": 20010,
+      "lane": -1,
+      "movement": "straight",
+      "road": 20002,
+      "target_lane": 1,
+      "target_road": 20004
+    },
+    {
+      "junction_id": 20010,
+      "lane": -2,
+      "movement": "right",
+      "road": 20002,
+      "target_lane": 2,
+      "target_road": 20003
+    },
+    {
+      "junction_id": 20010,
+      "lane": -1,
+      "movement": "left",
+      "road": 20003,
+      "target_lane": 1,
+      "target_road": 20002
+    },
+    {
+      "junction_id": 20010,
+      "lane": -2,
+      "movement": "right",
+      "road": 20003,
+      "target_lane": 2,
+      "target_road": 20004
+    },
+    {
+      "junction_id": 20010,
+      "lane": -1,
+      "movement": "left",
+      "road": 20004,
+      "target_lane": 1,
+      "target_road": 20003
+    },
+    {
+      "junction_id": 20010,
+      "lane": -2,
+      "movement": "straight",
+      "road": 20004,
+      "target_lane": 2,
+      "target_road": 20002
+    },
+    {
+      "junction_id": 30010,
+      "lane": -1,
+      "movement": "straight",
+      "road": 30002,
+      "target_lane": 1,
+      "target_road": 30004
+    },
+    {
+      "junction_id": 30010,
+      "lane": -2,
+      "movement": "right",
+      "road": 30002,
+      "target_lane": 2,
+      "target_road": 30003
+    },
+    {
+      "junction_id": 30010,
+      "lane": -1,
+      "movement": "left",
+      "road": 30003,
+      "target_lane": 1,
+      "target_road": 30002
+    },
+    {
+      "junction_id": 30010,
+      "lane": -2,
+      "movement": "right",
+      "road": 30003,
+      "target_lane": 2,
+      "target_road": 30004
+    },
+    {
+      "junction_id": 30010,
+      "lane": -1,
+      "movement": "left",
+      "road": 30004,
+      "target_lane": 1,
+      "target_road": 30003
+    },
+    {
+      "junction_id": 30010,
+      "lane": -2,
+      "movement": "straight",
+      "road": 30004,
+      "target_lane": 2,
+      "target_road": 30002
+    },
+    {
+      "junction_id": 40010,
+      "lane": -1,
+      "movement": "straight",
+      "road": 40001,
+      "target_lane": 1,
+      "target_road": 40003
+    },
+    {
+      "junction_id": 40010,
+      "lane": -2,
+      "movement": "right",
+      "road": 40001,
+      "target_lane": 2,
+      "target_road": 40002
+    },
+    {
+      "junction_id": 40010,
+      "lane": -1,
+      "movement": "left",
+      "road": 40002,
+      "target_lane": 1,
+      "target_road": 40001
+    },
+    {
+      "junction_id": 40010,
+      "lane": -2,
+      "movement": "right",
+      "road": 40002,
+      "target_lane": 2,
+      "target_road": 40003
+    },
+    {
+      "junction_id": 40010,
+      "lane": -1,
+      "movement": "left",
+      "road": 40003,
+      "target_lane": 1,
+      "target_road": 40002
+    },
+    {
+      "junction_id": 40010,
+      "lane": -2,
+      "movement": "straight",
+      "road": 40003,
+      "target_lane": 2,
+      "target_road": 40001
+    },
+    {
+      "junction_id": 50010,
+      "lane": -1,
+      "movement": "left",
+      "road": 50001,
+      "target_lane": 1,
+      "target_road": 50004
+    },
+    {
+      "junction_id": 50010,
+      "lane": -2,
+      "movement": "right",
+      "road": 50001,
+      "target_lane": 2,
+      "target_road": 50002
+    },
+    {
+      "junction_id": 50010,
+      "lane": -1,
+      "movement": "left",
+      "road": 50002,
+      "target_lane": 1,
+      "target_road": 50001
+    },
+    {
+      "junction_id": 50010,
+      "lane": -2,
+      "movement": "straight",
+      "road": 50002,
+      "target_lane": 2,
+      "target_road": 50004
+    },
+    {
+      "junction_id": 50010,
+      "lane": -1,
+      "movement": "straight",
+      "road": 50004,
+      "target_lane": 1,
+      "target_road": 50002
+    },
+    {
+      "junction_id": 50010,
+      "lane": -2,
+      "movement": "right",
+      "road": 50004,
+      "target_lane": 2,
+      "target_road": 50001
+    },
+    {
+      "junction_id": 60010,
+      "lane": -1,
+      "movement": "straight",
+      "road": 60002,
+      "target_lane": 1,
+      "target_road": 60004
+    },
+    {
+      "junction_id": 60010,
+      "lane": -2,
+      "movement": "right",
+      "road": 60002,
+      "target_lane": 2,
+      "target_road": 60003
+    },
+    {
+      "junction_id": 60010,
+      "lane": -1,
+      "movement": "left",
+      "road": 60003,
+      "target_lane": 1,
+      "target_road": 60002
+    },
+    {
+      "junction_id": 60010,
+      "lane": -2,
+      "movement": "right",
+      "road": 60003,
+      "target_lane": 2,
+      "target_road": 60004
+    },
+    {
+      "junction_id": 60010,
+      "lane": -1,
+      "movement": "left",
+      "road": 60004,
+      "target_lane": 1,
+      "target_road": 60003
+    },
+    {
+      "junction_id": 60010,
+      "lane": -2,
+      "movement": "straight",
+      "road": 60004,
+      "target_lane": 2,
+      "target_road": 60002
+    },
+    {
+      "junction_id": 70010,
+      "lane": -1,
+      "movement": "left",
+      "road": 70001,
+      "target_lane": 1,
+      "target_road": 70004
+    },
+    {
+      "junction_id": 70010,
+      "lane": -2,
+      "movement": "straight",
+      "road": 70001,
+      "target_lane": 2,
+      "target_road": 70003
+    },
+    {
+      "junction_id": 70010,
+      "lane": -1,
+      "movement": "straight",
+      "road": 70003,
+      "target_lane": 1,
+      "target_road": 70001
+    },
+    {
+      "junction_id": 70010,
+      "lane": -2,
+      "movement": "right",
+      "road": 70003,
+      "target_lane": 2,
+      "target_road": 70004
+    },
+    {
+      "junction_id": 70010,
+      "lane": -1,
+      "movement": "left",
+      "road": 70004,
+      "target_lane": 1,
+      "target_road": 70003
+    },
+    {
+      "junction_id": 70010,
+      "lane": -2,
+      "movement": "right",
+      "road": 70004,
+      "target_lane": 2,
+      "target_road": 70001
+    },
+    {
+      "junction_id": 80010,
+      "lane": -1,
+      "movement": "left",
+      "road": 80001,
+      "target_lane": 1,
+      "target_road": 80004
+    },
+    {
+      "junction_id": 80010,
+      "lane": -2,
+      "movement": "right",
+      "road": 80001,
+      "target_lane": 2,
+      "target_road": 80002
+    },
+    {
+      "junction_id": 80010,
+      "lane": -1,
+      "movement": "left",
+      "road": 80002,
+      "target_lane": 1,
+      "target_road": 80001
+    },
+    {
+      "junction_id": 80010,
+      "lane": -2,
+      "movement": "straight",
+      "road": 80002,
+      "target_lane": 2,
+      "target_road": 80004
+    },
+    {
+      "junction_id": 80010,
+      "lane": -1,
+      "movement": "straight",
+      "road": 80004,
+      "target_lane": 1,
+      "target_road": 80002
+    },
+    {
+      "junction_id": 80010,
+      "lane": -2,
+      "movement": "right",
+      "road": 80004,
+      "target_lane": 2,
+      "target_road": 80001
+    }
+  ],
+  "opendrive_sha256": "1c9ad688855a3ad2bb3b53983b8e8d54b7a951d5bf4e9e917ae0b6560d744815",
+  "physical_signal_layout_version": "far_side_20261109",
+  "schema_version": 1,
+  "seam_policy": "start-to-start, reciprocal road/lane predecessors, inverted lane IDs",
+  "seams": [
+    {
+      "road_a": 3,
+      "road_b": 10001
+    },
+    {
+      "road_a": 4,
+      "road_b": 30002
+    },
+    {
+      "road_a": 10004,
+      "road_b": 40002
+    },
+    {
+      "road_a": 20004,
+      "road_b": 50002
+    },
+    {
+      "road_a": 30003,
+      "road_b": 40001
+    },
+    {
+      "road_a": 30004,
+      "road_b": 60002
+    },
+    {
+      "road_a": 40003,
+      "road_b": 50001
+    },
+    {
+      "road_a": 50004,
+      "road_b": 80002
+    },
+    {
+      "road_a": 60003,
+      "road_b": 70001
+    },
+    {
+      "road_a": 70003,
+      "road_b": 80001
+    }
+  ],
+  "signal_policy": "one_signal_per_incoming_lane",
+  "signals": {
+    "1021": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 10,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "1.5707963267948966",
+        "pitch": "0",
+        "roll": "0",
+        "x": "7.7500000000000115",
+        "y": "19.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 2,
+      "signal_s": 143.45
+    },
+    "1022": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 10,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "1.5707963267948966",
+        "pitch": "0",
+        "roll": "0",
+        "x": "11.250000000000012",
+        "y": "19.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 2,
+      "signal_s": 143.45
+    },
+    "1031": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 10,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "9.42477796076938",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-6.9999999999999964",
+        "y": "7.7500000000000195",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 3,
+      "signal_s": 124.44999999999999
+    },
+    "1032": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 10,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "9.42477796076938",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-6.9999999999999964",
+        "y": "11.250000000000021",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 3,
+      "signal_s": 124.44999999999999
+    },
+    "1041": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 10,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-7.750000000000003",
+        "y": "-19.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 4,
+      "signal_s": 124.44999999999999
+    },
+    "1042": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 10,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-11.250000000000004",
+        "y": "-18.999999999999996",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 4,
+      "signal_s": 124.44999999999999
+    },
+    "11011": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 10010,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "307.0",
+        "y": "-7.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 10001,
+      "signal_s": 124.44999999999999
+    },
+    "11012": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 10010,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "307.0",
+        "y": "-11.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 10001,
+      "signal_s": 124.44999999999999
+    },
+    "11021": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 10010,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "7.853981633974483",
+        "pitch": "0",
+        "roll": "0",
+        "x": "307.75000000000006",
+        "y": "18.999999999999996",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 10002,
+      "signal_s": 143.45
+    },
+    "11022": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 10010,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "7.853981633974483",
+        "pitch": "0",
+        "roll": "0",
+        "x": "311.25000000000006",
+        "y": "18.999999999999996",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 10002,
+      "signal_s": 143.45
+    },
+    "11041": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 10010,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "292.25",
+        "y": "-19.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 10004,
+      "signal_s": 124.44999999999999
+    },
+    "11042": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 10010,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "288.75",
+        "y": "-18.999999999999996",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 10004,
+      "signal_s": 124.44999999999999
+    },
+    "21021": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 20010,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "1.5707963267948966",
+        "pitch": "0",
+        "roll": "0",
+        "x": "607.75",
+        "y": "19.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 20002,
+      "signal_s": 143.45
+    },
+    "21022": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 20010,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "1.5707963267948966",
+        "pitch": "0",
+        "roll": "0",
+        "x": "611.25",
+        "y": "19.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 20002,
+      "signal_s": 143.45
+    },
+    "21031": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 20010,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "9.42477796076938",
+        "pitch": "0",
+        "roll": "0",
+        "x": "593.0",
+        "y": "7.750000000000026",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 20003,
+      "signal_s": 143.45
+    },
+    "21032": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 20010,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "9.42477796076938",
+        "pitch": "0",
+        "roll": "0",
+        "x": "593.0",
+        "y": "11.250000000000027",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 20003,
+      "signal_s": 143.45
+    },
+    "21041": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 20010,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "592.25",
+        "y": "-19.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 20004,
+      "signal_s": 124.44999999999999
+    },
+    "21042": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 20010,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "588.75",
+        "y": "-18.999999999999996",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 20004,
+      "signal_s": 124.44999999999999
+    },
+    "31021": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 30010,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "1.5707963267948966",
+        "pitch": "0",
+        "roll": "0",
+        "x": "7.750000000000011",
+        "y": "319.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 30002,
+      "signal_s": 124.44999999999999
+    },
+    "31022": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 30010,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "1.5707963267948966",
+        "pitch": "0",
+        "roll": "0",
+        "x": "11.25000000000001",
+        "y": "319.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 30002,
+      "signal_s": 124.44999999999999
+    },
+    "31031": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 30010,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "9.42477796076938",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-6.9999999999999964",
+        "y": "307.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 30003,
+      "signal_s": 124.44999999999999
+    },
+    "31032": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 30010,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "9.42477796076938",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-6.9999999999999964",
+        "y": "311.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 30003,
+      "signal_s": 124.44999999999999
+    },
+    "31041": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 30010,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-7.750000000000003",
+        "y": "281.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 30004,
+      "signal_s": 124.44999999999999
+    },
+    "31042": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 30010,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-11.250000000000004",
+        "y": "281.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 30004,
+      "signal_s": 124.44999999999999
+    },
+    "41011": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 40010,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "319.0",
+        "y": "292.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 40001,
+      "signal_s": 124.44999999999999
+    },
+    "41012": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 40010,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "319.0",
+        "y": "288.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 40001,
+      "signal_s": 124.44999999999999
+    },
+    "41021": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 40010,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "7.853981633974483",
+        "pitch": "0",
+        "roll": "0",
+        "x": "307.75000000000006",
+        "y": "307.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 40002,
+      "signal_s": 124.44999999999999
+    },
+    "41022": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 40010,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "7.853981633974483",
+        "pitch": "0",
+        "roll": "0",
+        "x": "311.25000000000006",
+        "y": "307.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 40002,
+      "signal_s": 124.44999999999999
+    },
+    "41031": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 40010,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "3.141592653589793",
+        "pitch": "0",
+        "roll": "0",
+        "x": "281.0",
+        "y": "307.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 40003,
+      "signal_s": 124.44999999999999
+    },
+    "41032": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 40010,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "3.141592653589793",
+        "pitch": "0",
+        "roll": "0",
+        "x": "281.0",
+        "y": "311.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 40003,
+      "signal_s": 124.44999999999999
+    },
+    "51011": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 50010,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "607.0",
+        "y": "292.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 50001,
+      "signal_s": 124.44999999999999
+    },
+    "51012": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 50010,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "607.0",
+        "y": "288.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 50001,
+      "signal_s": 124.44999999999999
+    },
+    "51021": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 50010,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "7.853981633974483",
+        "pitch": "0",
+        "roll": "0",
+        "x": "607.75",
+        "y": "319.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 50002,
+      "signal_s": 124.44999999999999
+    },
+    "51022": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 50010,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "7.853981633974483",
+        "pitch": "0",
+        "roll": "0",
+        "x": "611.25",
+        "y": "319.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 50002,
+      "signal_s": 124.44999999999999
+    },
+    "51041": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 50010,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "592.25",
+        "y": "281.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 50004,
+      "signal_s": 124.44999999999999
+    },
+    "51042": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 50010,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "588.75",
+        "y": "281.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 50004,
+      "signal_s": 124.44999999999999
+    },
+    "61021": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 60010,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "1.5707963267948966",
+        "pitch": "0",
+        "roll": "0",
+        "x": "7.750000000000011",
+        "y": "619.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 60002,
+      "signal_s": 124.44999999999999
+    },
+    "61022": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 60010,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "1.5707963267948966",
+        "pitch": "0",
+        "roll": "0",
+        "x": "11.25000000000001",
+        "y": "619.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 60002,
+      "signal_s": 124.44999999999999
+    },
+    "61031": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 60010,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "9.42477796076938",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-6.9999999999999964",
+        "y": "607.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 60003,
+      "signal_s": 124.44999999999999
+    },
+    "61032": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 60010,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "9.42477796076938",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-6.9999999999999964",
+        "y": "611.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 60003,
+      "signal_s": 124.44999999999999
+    },
+    "61041": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 60010,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-7.750000000000006",
+        "y": "581.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 60004,
+      "signal_s": 143.45
+    },
+    "61042": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 60010,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "-11.250000000000007",
+        "y": "581.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 60004,
+      "signal_s": 143.45
+    },
+    "71011": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 70010,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "319.0",
+        "y": "592.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 70001,
+      "signal_s": 124.44999999999999
+    },
+    "71012": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 70010,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "319.0",
+        "y": "588.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 70001,
+      "signal_s": 124.44999999999999
+    },
+    "71031": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 70010,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "3.141592653589793",
+        "pitch": "0",
+        "roll": "0",
+        "x": "281.0",
+        "y": "607.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 70003,
+      "signal_s": 124.44999999999999
+    },
+    "71032": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 70010,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "3.141592653589793",
+        "pitch": "0",
+        "roll": "0",
+        "x": "281.0",
+        "y": "611.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 70003,
+      "signal_s": 124.44999999999999
+    },
+    "71041": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 70010,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "292.25",
+        "y": "593.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 70004,
+      "signal_s": 143.45
+    },
+    "71042": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 70010,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "288.75",
+        "y": "593.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 70004,
+      "signal_s": 143.45
+    },
+    "81011": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 80010,
+      "phase_slot": 0,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "607.0",
+        "y": "592.25",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 80001,
+      "signal_s": 124.44999999999999
+    },
+    "81012": {
+      "approach_slot": 0,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 80010,
+      "phase_slot": 1,
+      "physical_forward_offset_m": 32.55000000000001,
+      "physical_placement_policy": "t_closed_side_pavement_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "0.0",
+        "pitch": "0",
+        "roll": "0",
+        "x": "607.0",
+        "y": "588.75",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 80001,
+      "signal_s": 124.44999999999999
+    },
+    "81021": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 80010,
+      "phase_slot": 2,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "7.853981633974483",
+        "pitch": "0",
+        "roll": "0",
+        "x": "607.75",
+        "y": "619.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 80002,
+      "signal_s": 124.44999999999999
+    },
+    "81022": {
+      "approach_slot": 1,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 80010,
+      "phase_slot": 3,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "7.853981633974483",
+        "pitch": "0",
+        "roll": "0",
+        "x": "611.25",
+        "y": "619.0",
+        "z": "0"
+      },
+      "reference_s": 123.85,
+      "road_id": 80002,
+      "signal_s": 124.44999999999999
+    },
+    "81041": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -1
+      ],
+      "junction_id": 80010,
+      "phase_slot": 4,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "592.25",
+        "y": "581.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 80004,
+      "signal_s": 143.45
+    },
+    "81042": {
+      "approach_slot": 2,
+      "incoming_lanes": [
+        -2
+      ],
+      "junction_id": 80010,
+      "phase_slot": 5,
+      "physical_forward_offset_m": 44.55000000000001,
+      "physical_placement_policy": "far_side_junction_boundary",
+      "physical_pose_opendrive": {
+        "hdg": "4.71238898038469",
+        "pitch": "0",
+        "roll": "0",
+        "x": "588.75",
+        "y": "581.0",
+        "z": "0"
+      },
+      "reference_s": 142.85,
+      "road_id": 80004,
+      "signal_s": 143.45
+    }
+  },
+  "status": "generated_requires_validation"
+}

@@ -1,5 +1,6 @@
 """Opt-in handoff of necessary lane moves; one control owner per actor/frame."""
 from .frame_state import bounds
+from .forward_safety import safely_aligned
 from .lane_task_driver import LaneTaskDriver
 from .dynamic_recovery import clear_lane_claim
 
@@ -55,6 +56,14 @@ class LaneTaskRuntime:
             self.tm.set_route(actor, remaining_turns(record))
         record.pop('last_submitted_speed', None)
         record.pop('tm_idle_since_s', None)
+        record['tm_handoff_until'] = now + 1.0
+
+    def handoff(self, record, now):
+        if self.protected is not None and not safely_aligned(record):
+            record['forward_handoff'] = True
+            return False
+        self.restore_tm(record, now)
+        return True
 
     def protect_stationary_actor(self, record, now):
         idle_s = now - record['tm_idle_since_s']
@@ -64,7 +73,7 @@ class LaneTaskRuntime:
         actor = record['actor']
         waypoint = record['frame_waypoint']
         if (actor.id in self.drivers or record.get('protected_path') or waypoint is None
-                or record.get('frame_invalid') or record.get('lane_change_request')):
+                or record.get('lane_change_request')):
             return
         # A stopped vehicle may straddle an adjacent lane at a taper. Keep its
         # sweep occupancy while applying a longitudinal hold for one frame.
@@ -82,8 +91,8 @@ class LaneTaskRuntime:
         for actor_id in sorted(self.stationary_brake):
             record = self.active.get(actor_id)
             if record is not None and record['actor'].is_alive:
-                self.restore_tm(record, now)
-                self.log.event(now, 'stationary_actor_tm_restored',
+                restored = self.handoff(record, now)
+                self.log.event(now, 'stationary_actor_tm_restored' if restored else 'stationary_actor_handoff_deferred',
                                vehicle_id=record['row']['vehicle_id'])
         self.stationary_brake.clear()
 
@@ -92,6 +101,8 @@ class LaneTaskRuntime:
     def force_lane_change(self,actor,right):
         if actor.id in self.drivers:
             return True
+        if self.active[actor.id].get('forward_handoff'):
+            return False
         if self.protected is not None and actor.id in self.protected.controllers:
             return False
         wp=self.world.get_map().get_waypoint(actor.get_location())
@@ -102,12 +113,21 @@ class LaneTaskRuntime:
             return False
         actor.set_autopilot(False,self.tm_port)
         self.drivers[actor.id]=driver
+        self.active[actor.id]['lane_task_control_active'] = True
         self.log.event(self.now,'lane_task_control_acquired',vehicle_id=self.active[actor.id]['row']['vehicle_id'],
                        road_id=wp.road_id,source=wp.lane_id,target=target.lane_id,s=wp.s)
         return True
 
     def prepare(self,now):
         self.now=now
+        for actor_id, driver in self.drivers.items():
+            record = self.active.get(actor_id)
+            if record is not None:
+                cleared = driver.source_lane_cleared(record)
+                if cleared and not record.get('lane_task_source_cleared'):
+                    self.log.event(now, 'lane_task_source_cleared', vehicle_id=record['row']['vehicle_id'],
+                                   road_id=driver.source.road_id, source=driver.source.lane_id, target=driver.target)
+                record['lane_task_source_cleared'] = cleared
         for record in self.active.values():
             waypoint = record.get('frame_waypoint')
             monitor = record['progress']
@@ -154,6 +174,10 @@ class LaneTaskRuntime:
             if aid not in self.active or not driver.actor.is_alive:
                 self.drivers.pop(aid,None);continue
             record=self.active[aid];command=record.get('final_speed_command') or {}
+            if 'crossed_tick' in record or record.get('external_control'):
+                self.drivers.pop(aid)
+                record.pop('lane_task_control_active', None)
+                continue
             base=command.get('target_kmh');base=driver.actor.get_speed_limit() if base is None else base
             cap=base*(1-command.get('reduction_pct',0)/100)
             wp = record.get('frame_waypoint')
@@ -166,19 +190,23 @@ class LaneTaskRuntime:
             control,done,reason=driver.step(now,wp,record,neighbors,self.signals,cap)
             if control is not None:
                 driver.actor.apply_control(control)
-            record['task_control_reason']=reason
+            if control is None or reason == 'left_execution_road':
+                record['lane_task_control'] = dict(reason=reason, constraint=record.get('task_abort_gap'))
             # Release control only when the last footprint sample is lane-contained.
             stable = wp is not None and not wp.is_junction and record.get('lateral_stable')
             done = done and stable
-            stopped = record.get('no_progress_s', 0) >= 25
-            source_abort = (stable and stopped and wp.road_id == driver.source.road_id
+            source_abort = (stable and driver.phase == 'returning_to_source'
+                            and wp.road_id == driver.source.road_id
                             and wp.lane_id == driver.source.lane_id
-                            and reason != 'task_red_braking')
+                            and safely_aligned(record))
             road_abort = stable and reason == 'left_execution_road'
             unsafe_before_sweep = reason == 'task_target_gap_closed'
             if done or source_abort or road_abort or unsafe_before_sweep:
-                self.restore_tm(record, now)
+                restored = self.handoff(record, now)
                 self.drivers.pop(aid)
+                record.pop('lane_task_control_active', None)
+                record.pop('task_yellow_decisions', None)
+                record.pop('lane_task_source_cleared', None)
                 record['lane_task_lease_started'] = now
                 outcome = 'stable_in_target'
                 if not done:
@@ -195,10 +223,11 @@ class LaneTaskRuntime:
                     record['speed_policy_command'] = (self.target_speed, 0)
                     # The previous PID command may have applied full braking.
                     # Reapply the selected limit before the next synchronous tick.
-                    if command.get('target_kmh') is None:
-                        self.tm.vehicle_percentage_speed_difference(driver.actor, command.get('reduction_pct', 0))
-                    else:
-                        self.tm.set_desired_speed(driver.actor, cap)
+                    if restored:
+                        if command.get('target_kmh') is None:
+                            self.tm.vehicle_percentage_speed_difference(driver.actor, command.get('reduction_pct', 0))
+                        else:
+                            self.tm.set_desired_speed(driver.actor, cap)
                     outcome = reason if unsafe_before_sweep else 'safe_source_abort' if source_abort else 'safe_road_abort'
                 self.log.event(now,'lane_task_control_released',vehicle_id=record['row']['vehicle_id'],
                                reason=outcome, gap=record.pop('task_abort_gap', None))

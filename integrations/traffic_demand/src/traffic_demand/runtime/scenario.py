@@ -21,6 +21,24 @@ def demand_rows(folder):
             yield json.loads(line)
 
 
+def same_route_geometry(recorded, rebuilt):
+    """Allow sub-millimetre CARLA sampling drift for frozen legacy routes."""
+    recorded_points, rebuilt_points = recorded['route'], rebuilt['route']
+    if len(recorded_points) != len(rebuilt_points):
+        return False
+    if recorded.keys() != rebuilt.keys() or any(recorded[key] != rebuilt[key] for key in recorded if key != 'route'):
+        return False
+    tolerances = {'x': .0001, 'y': .0001, 'z': .0001, 's': .0001, 'yaw': .001}
+    return all(
+        original.keys() == sample.keys() and all(
+            type(original[key]) in (float, int)
+            and math.isclose(original[key], sample[key], rel_tol=0., abs_tol=tolerances[key])
+            if key in tolerances else original[key] == sample[key]
+            for key in original)
+        for original, sample in zip(recorded_points, rebuilt_points)
+    )
+
+
 def validate_scenario(folder, map_root):
     folder = Path(folder)
     manifest = read_config(folder/'manifest.json')
@@ -67,7 +85,7 @@ def validate_scenario(folder, map_root):
                 if distance != config['routing']['lane_change_m'] or len(route['movements']) > config['routing']['max_junctions']:
                     raise ValueError('route does not match generation geometry/termination settings')
             rebuilt = route_geometry(road_map, design, route['movements'],distance)
-            if digest(rebuilt) != digest(route):
+            if digest(rebuilt) != digest(route) and not same_route_geometry(route, rebuilt):
                 raise ValueError('route geometry/metadata differs from planned movements')
             planner.audit(route)
         expected_entries, _ = catalogs(dict(entries=[dict(road_id=r['origin'], lane_id=r['lane']) for r in routes],

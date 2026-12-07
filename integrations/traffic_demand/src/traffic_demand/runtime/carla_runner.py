@@ -15,7 +15,10 @@ from .spawn_queue import SpawnQueue
 from .vehicle_registry import RouteProgress
 from .semantic_progress import SemanticProgress
 from .driving_area import driving_sample
-from .planned_lane_change import request_change, set_speed, guard_sweeps, update_occupancy, _speed_commands, maintain_request, prepare_intents
+from .planned_lane_change import (
+    _speed_commands, guard_sweeps, maintain_request, prepare_intents,
+    request_lane_changes, set_speed, update_occupancy,
+)
 from .metrics import RunLog
 from .signals import NativeSignals
 from .telemetry import process_memory
@@ -305,6 +308,7 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
                     waypoint = road_map.get_waypoint_xodr(point['road_id'], point['lane_id'], point['s'])
                     junction_by_road[point['road_id']] = waypoint.junction_id if waypoint.is_junction else None
         recovery_planner = None
+        junction_admission = None
         if coordination_mode == 'tm_with_recovery' and semantic_monitor:
             from ..route_adapter.route_topology import LaneGraph
             from .dynamic_recovery import RecoveryPlanner, evacuate, recover
@@ -320,9 +324,15 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
             from .lane_task_runtime import LaneTaskRuntime, TM_IDLE_PROTECTION_S, TM_IDLE_SPEED_MPS
             from .lane_task_path import CHANGE_LENGTH_M, CHANGE_TAIL_M
             task_runtime=LaneTaskRuntime(tm,world,active,signals,carla,tm_port,log,VehiclePIDController,target_speed_kmh)
+            from .protected_paths import ProtectedPaths
+            from .forward_safety import forward_limit
+            task_runtime.protected = ProtectedPaths(task_runtime, data['design'])
+            if recovery_planner is not None:
+                from .junction_admission import JunctionAdmission
+                junction_admission = JunctionAdmission(recovery_graph, signals, task_runtime.protected.ring_junctions)
+                task_runtime.protected.junction_admission = junction_admission
+                log.event(0., 'junction_admission_initialized', movements=len(junction_admission.movements))
             if data['design']['config'].get('type') == 'heterogeneous':
-                from .protected_paths import ProtectedPaths
-                task_runtime.protected = ProtectedPaths(task_runtime, data['design'])
                 signals.watchdog_log = log
         bp = world.get_blueprint_library().find(config['blueprint'])
         if task_runtime is not None and bp.has_attribute('sticky_control'):
@@ -357,8 +367,16 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
                         evidence = dict(actor_id=participant, vehicle_id=current.get('row', {}).get('vehicle_id'),
                                     prior_lane=current.get('last_lane'), protected_path=current.get('protected_path'))
                         if sample is not None:
-                            pos = sample.get_transform().location
-                            evidence.update(position=[pos.x, pos.y, pos.z], speed_mps=sample.get_velocity().length())
+                            transform = sample.get_transform()
+                            pos = transform.location
+                            evidence.update(position=[pos.x, pos.y, pos.z], yaw_deg=transform.rotation.yaw,
+                                            speed_mps=sample.get_velocity().length())
+                            box = current.get('bounding_box')
+                            if box is not None:
+                                offset = box.location
+                                center = transform.transform(carla.Location(x=offset.x, y=offset.y, z=offset.z))
+                                evidence['vehicle_box'] = dict(center=[center.x, center.y, center.z],
+                                                               extent=[box.extent.x, box.extent.y, box.extent.z])
                         impact.append(evidence)
                     log.event(now, 'collision', actor_id=actor_id, frame=frame, other_actor_id=other_id,
                               impulse=impulse, observed_frame=snapshot.frame, participants=impact)
@@ -368,8 +386,6 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
                 if not record['actor'].is_alive:
                     finish(actor_id, 'actor_disappeared', 'actor vanished before terminal plane')
             phase_started = time.monotonic()
-            if task_runtime:
-                task_runtime.restore_stationary_actors(now)
             frame = FrameState(active, snapshot)
             commands = SpeedCommands(task_runtime or tm, active, target_speed_kmh,
                                      protect_waiting_at_red=task_runtime is not None and plan is not None)
@@ -405,6 +421,7 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
                 diagnostic = record['progress'].last_diagnostic
                 record['frame_waypoint'] = waypoint
                 record['frame_invalid'] = invalid
+                record.pop('boundary_speed_cap', None)
                 diagnostic_mode = (diagnostic['projection_corrected'], diagnostic['bad'])
                 if diagnostic_mode != record.get('diagnostic_mode', (False, False)):
                     log.event(now, 'route_monitor_state', vehicle_id=record['row']['vehicle_id'],
@@ -421,6 +438,21 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
                                   route_id=record['row']['route_id'], action='continue_driving',
                                   diagnostic=diagnostic)
                 early_exit = False
+                if task_runtime and recovery_planner is not None and waypoint is not None and not crossed:
+                    boundary_room = recovery_planner.unverified_boundary_room(waypoint, record['progress'])
+                    if boundary_room is not None and boundary_room <= 60.:
+                        # The TM waypoint buffer can reach the endpoint about 20 m ahead.
+                        record['boundary_speed_cap'] = math.sqrt(4. * max(0., boundary_room - 30.)) * 3.6
+                        if (actor_id not in task_runtime.drivers and not record.get('sweep_occupancy')
+                                and not record.get('protected_path') and not record.get('external_control')
+                                and 'crossed_tick' not in record):
+                            lane_key = (waypoint.road_id, waypoint.lane_id)
+                            if record.get('boundary_recovery_lane') != lane_key:
+                                record['boundary_recovery_lane'] = lane_key
+                                if evacuate(record, waypoint, recovery_planner, commands, now, log,
+                                            carla, junction_by_road, 'boundary_lane_mismatch'):
+                                    record.pop('boundary_speed_cap', None)
+                                    recovered = True
                 if (task_runtime and recovery_planner is not None and waypoint is not None
                         and not waypoint.is_junction and actor_id not in task_runtime.drivers
                         and not record.get('sweep_occupancy') and not record.get('replan_history')
@@ -534,9 +566,13 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
                     attempted = record.get('exit_search_lanes', ())
                     diversion = record.get('diversion')
                     trigger = None
+                    taper_blocked = (not invalid and record.get('lane_change_waiting')
+                                     and recovery_planner.missed_taper_window(waypoint, progress, speed))
                     if diversion is None:
                         if invalid:
                             trigger = 'route_deviation'
+                        elif taper_blocked:
+                            trigger = 'taper_execution_window'
                         elif timeout:
                             trigger = 'wait_timeout'
                         elif no_execution_room:
@@ -583,14 +619,14 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
                     maintain_request(record, record.get('frame_waypoint'), commands, now,
                                      target_speed_kmh, log, invalid=record.get('frame_invalid', False))
                     update_occupancy(record, record.get('frame_waypoint'), now)
-                if task_runtime:task_runtime.prepare(now)
+                if task_runtime:
+                    task_runtime.restore_stationary_actors(now)
+                    task_runtime.prepare(now)
                 prepare_intents(controlled, now)
                 from .gap_negotiation import arrange_gaps
                 arrange_gaps(frame, now, signals, carla, log)
-                for record in controlled.values():
-                    if not record.get('frame_invalid'):
-                        request_change(record, record.get('frame_waypoint'), frame, commands, now,
-                                       target_speed_kmh, log, carla, speed_reduction_pct=lane_change_speed_reduction_pct)
+                request_lane_changes(controlled.values(), frame, commands, now, target_speed_kmh,
+                                     log, carla, lane_change_speed_reduction_pct)
                 performance['planning_s'] += time.monotonic()-phase_started
                 phase_started = time.monotonic()
                 commands.temporary = True
@@ -598,6 +634,12 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
                 commands.temporary = False
                 performance['guards_s'] += time.monotonic()-phase_started
             phase_started = time.monotonic()
+            if task_runtime:
+                if junction_admission is not None:
+                    junction_admission.update(active, now, log)
+                for record in active.values():
+                    if 'crossed_tick' not in record and not record.get('external_control'):
+                        record['forward_safety'] = forward_limit(record, frame, junction_admission)
             commands.commit(now)
             if task_runtime:
                 task_runtime.advance(now, frame)

@@ -4,7 +4,9 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest.mock import Mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src'))
-from traffic_demand.runtime.planned_lane_change import request_change, guard_sweeps, release_guards, set_speed
+from traffic_demand.runtime.planned_lane_change import (
+    guard_sweeps, prepare_intents, release_guards, request_change, request_lane_changes, set_speed,
+)
 from traffic_demand.runtime.driving_area import driving_sample
 
 
@@ -28,6 +30,36 @@ def actor(x=20, y=0, speed=0):
 
 
 class ChangeTests(unittest.TestCase):
+    def test_batch_priority_uses_both_gap_checks_before_either_request(self):
+        for order in (('first', 'preferred'), ('preferred', 'first')):
+            with self.subTest(order=order):
+                left = waypoint(-2)
+                right = waypoint(-1, 3.5)
+                right.s = right.transform.location.x = 32
+                aligned_left = waypoint(-2)
+                aligned_left.s = aligned_left.transform.location.x = 32
+                left.get_left_lane = lambda: waypoint(-1, 3.5)
+                right.get_right_lane = lambda: aligned_left
+                records = {}
+                for name, wp, target, priority in (
+                    ('first', left, -1, 2),
+                    ('preferred', right, -2, 1),
+                ):
+                    records[name] = dict(
+                        actor=actor(wp.s, wp.transform.location.y), row={'vehicle_id':name},
+                        frame_waypoint=wp, lane_task_rank=(priority, name),
+                        progress=NS(stage_index=0, lane_obligations=[0],
+                                    stages=[dict(key=('road', 1), lanes=[target], last=0)],
+                                    points=[dict(s=100)]),
+                    )
+                active = {name:records[name] for name in order}
+                tm, log = Mock(), Mock()
+                api = NS(LaneType=NS(Driving=1), LaneChange=NS(Left=1, Right=2))
+                prepare_intents(active, 100.)
+                request_lane_changes(active.values(), active, tm, 100., 30., log, api, 15)
+                tm.force_lane_change.assert_called_once_with(records['preferred']['actor'], True)
+                self.assertEqual(records['first']['lane_change_blocker'], 'preferred')
+
     def setup_case(self):
         wp = waypoint()
         wp.get_left_lane = lambda: waypoint(-1, 3.5)
@@ -108,6 +140,18 @@ class ChangeTests(unittest.TestCase):
         tm.set_desired_speed.assert_called_with(other['actor'], 0)
         release_guards({1: record, 2: other}, tm)
         tm.set_desired_speed.assert_called_with(other['actor'], 30)
+
+    def test_heading_settling_does_not_hold_cleared_source_lane(self):
+        wp, record, _ = self.setup_case()
+        record.update(previous_waypoint=wp, lane_change_reservation_state='executing',
+                      lane_change_request=dict(road=1, source=-2, target=-1),
+                      lane_task_source_cleared=True)
+        rear = dict(actor=actor(12, 0, 10), last_lane=(1, -2), row=dict(vehicle_id='rear'),
+                    sweep_guard_leader='v')
+        tm = Mock()
+        guard_sweeps({1: record, 2: rear}, tm, 1, 40, Mock())
+        tm.set_desired_speed.assert_not_called()
+        self.assertNotIn('sweep_guard_leader', rear)
 
     def test_safe_request_direction_and_cooldown(self):
         wp, record, api = self.setup_case()

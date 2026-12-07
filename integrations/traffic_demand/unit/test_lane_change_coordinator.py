@@ -30,6 +30,15 @@ class CoordinatorTests(unittest.TestCase):
         b = self.rec('b', -1, -2, 0)
         self.assertTrue(has_priority(a, {'a': a, 'b': b}, a['lane_change_intent'], 11)[0])
 
+    def test_candidate_without_a_feasible_gap_cannot_reserve_priority(self):
+        left = self.rec('left', -2, -1)
+        right = self.rec('right', -1, -2)
+        active = {'left': left, 'right': right}
+        proposed = dict(left['lane_change_intent'], require_ready_contenders=True)
+        self.assertTrue(has_priority(left, active, proposed, 1)[0])
+        right['lane_change_ready'] = (7, -1, -2, .9)
+        self.assertFalse(has_priority(left, active, proposed, 1)[0])
+
 
 if __name__ == '__main__':
     unittest.main()
