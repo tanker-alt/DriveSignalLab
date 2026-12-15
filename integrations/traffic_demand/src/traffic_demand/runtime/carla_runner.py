@@ -120,7 +120,7 @@ def run(scenario, output, root, host='localhost', port=2000, tm_port=8000,
         collision_sensor=True, rgb_lidar=False, metrics_interval_s=metrics_interval_s,
         exit_buffer_before_route_end_m=20.0,
         completion='cross explicit exit-lane plane 20m before frozen route end after full ordered road/lane traversal; two-frame collision grace')
-    config['coordination_version'] = 'v8.1'
+    config['coordination_version'] = 'v10.3'
     config['lane_task_execution'] = bool(lane_task_execution)
     if lane_task_execution:
         config['stationary_actor_protection'] = 'brake_one_sync_frame_then_restore_tm'
