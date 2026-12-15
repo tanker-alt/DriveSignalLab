@@ -1,0 +1,32 @@
+{
+  "name": "cross_1x6_spacing500",
+  "rows": 1,
+  "columns": 6,
+  "spacing_m": 500,
+  "arm_length_m": 150,
+  "seed": 42,
+  "roadside_props": false,
+  "type": "cross",
+  "incoming_lanes": 3,
+  "standard_profile": "urban_cross3_v1",
+  "lane_width_m": 3.5,
+  "allowed_turns": [
+    [
+      "left"
+    ],
+    [
+      "straight"
+    ],
+    [
+      "right"
+    ]
+  ],
+  "sidewalk_width_m": 2.0,
+  "curb_width_m": 0.2,
+  "curb_height_m": 0.15,
+  "corner_radius_m": 12.0,
+  "road_class": "urban_uniform",
+  "shoulder_enabled": false,
+  "shoulder_width_m": 0.0,
+  "junction_radius_m": 22.5
+}
