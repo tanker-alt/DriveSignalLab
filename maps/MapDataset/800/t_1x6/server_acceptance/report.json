@@ -1,0 +1,246 @@
+{
+  "name": "t_1x6_spacing800",
+  "passed": true,
+  "opendrive_sha256": "735bb11e4afa8cdfe5cc5750d9d378913124f7ca6d048d6d2f3b944646ead6ab",
+  "port": 2640,
+  "stage": "drive_finished",
+  "collisions": [],
+  "visited_junctions": [
+    10,
+    10010,
+    20010,
+    30010,
+    40010,
+    50010
+  ],
+  "road_transitions": [
+    {
+      "tick": 0,
+      "road": 1,
+      "lane": -2,
+      "s": 25.000000000000018
+    },
+    {
+      "tick": 380,
+      "road": 101,
+      "lane": -1,
+      "s": 0.04875755310060592
+    },
+    {
+      "tick": 538,
+      "road": 3,
+      "lane": 2,
+      "s": 380.9039135053754
+    },
+    {
+      "tick": 1546,
+      "road": 10001,
+      "lane": -2,
+      "s": 0.21069335937501998
+    },
+    {
+      "tick": 2564,
+      "road": 10101,
+      "lane": -1,
+      "s": 0.22937011718751998
+    },
+    {
+      "tick": 2721,
+      "road": 10003,
+      "lane": 2,
+      "s": 380.95770263671875
+    },
+    {
+      "tick": 3729,
+      "road": 20001,
+      "lane": -2,
+      "s": 0.15551757812501998
+    },
+    {
+      "tick": 4747,
+      "road": 20101,
+      "lane": -1,
+      "s": 0.17175294458868118
+    },
+    {
+      "tick": 4905,
+      "road": 20003,
+      "lane": 2,
+      "s": 380.7838134765625
+    },
+    {
+      "tick": 5913,
+      "road": 30001,
+      "lane": -2,
+      "s": 0.32873535156252
+    },
+    {
+      "tick": 6950,
+      "road": 30100,
+      "lane": -1,
+      "s": 0.13037109375001998
+    },
+    {
+      "tick": 7109,
+      "road": 30003,
+      "lane": 1,
+      "s": 380.858154296875
+    },
+    {
+      "tick": 8116,
+      "road": 40001,
+      "lane": -1,
+      "s": 0.12304687500001998
+    },
+    {
+      "tick": 9134,
+      "road": 40100,
+      "lane": -1,
+      "s": 0.19555664062501998
+    },
+    {
+      "tick": 9293,
+      "road": 40003,
+      "lane": 1,
+      "s": 380.79272462427616
+    },
+    {
+      "tick": 10300,
+      "road": 50001,
+      "lane": -1,
+      "s": 0.18847656250001998
+    },
+    {
+      "tick": 11338,
+      "road": 50101,
+      "lane": -1,
+      "s": 0.02843270264567943
+    },
+    {
+      "tick": 11432,
+      "road": 50002,
+      "lane": 2,
+      "s": 149.95565223693845
+    }
+  ],
+  "completed": true,
+  "max_tracking_error_m": 0.7391472458839417,
+  "min_z_m": 0.0007779698353260756,
+  "teleports": 0,
+  "respawns": 0,
+  "physics_enabled": true,
+  "signal_policy": "all green isolated single vehicle; not a signal timing/capacity experiment",
+  "render_policy": "all",
+  "server_driving_scope": "planned continuous route must cover every physical junction; direct vehicle controls, no traffic manager",
+  "appearance": "Native CARLA 1.0 runtime scenery; 0.9.15 simple mast finish is incompatible and is not applied",
+  "client": "1.0",
+  "server": "1.0",
+  "length_m": 4232.743298411369,
+  "expected_junctions": [
+    10,
+    10010,
+    20010,
+    30010,
+    40010,
+    50010
+  ],
+  "native_signals": 36,
+  "loaded_map": "Carla/Maps/OpenDriveMap",
+  "vehicle_id": 1748,
+  "controller": {
+    "version": "server_physics_normalization_v3",
+    "wheelbase_m": 2.875,
+    "max_steer_angle_deg": 35.0,
+    "steering_curve": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        20.0,
+        0.800000011920929
+      ],
+      [
+        60.0,
+        0.4000000059604645
+      ],
+      [
+        120.0,
+        0.30000001192092896
+      ]
+    ],
+    "lookahead_m": 6.0,
+    "junction_target_speed_mps": 5.0,
+    "straight_target_speed_mps": 8.0
+  },
+  "tick_budget": 28818,
+  "tick": 11600,
+  "cursor": 4218,
+  "position": [
+    3994.750244140625,
+    78.91171264648438,
+    0.003853017929941416
+  ],
+  "speed_mps": 7.61244535446167,
+  "wall_seconds": 51.40820420719683,
+  "camera_frames": 2919,
+  "ticks": 11659,
+  "simulation_seconds": 582.95,
+  "camera_queue_drops": 0,
+  "observed_seams": [
+    [
+      3,
+      10001
+    ],
+    [
+      10003,
+      20001
+    ],
+    [
+      20003,
+      30001
+    ],
+    [
+      30003,
+      40001
+    ],
+    [
+      40003,
+      50001
+    ]
+  ],
+  "expected_seams": [
+    [
+      3,
+      10001
+    ],
+    [
+      10003,
+      20001
+    ],
+    [
+      20003,
+      30001
+    ],
+    [
+      30003,
+      40001
+    ],
+    [
+      40003,
+      50001
+    ]
+  ],
+  "seam_sequence_passed": true,
+  "required_junctions": [
+    10,
+    10010,
+    20010,
+    30010,
+    40010,
+    50010
+  ],
+  "settings_restored": true,
+  "remaining_dynamic_actors": [],
+  "finished_unix": 1797320688.8786025
+}
