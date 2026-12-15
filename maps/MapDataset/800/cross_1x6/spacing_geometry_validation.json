@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "opendrive_sha256": "958c40c8d0cbb1d6d9485ecd4d2cca17c548505e059c238e45080b95e05d63c6",
+  "v9_movements_signals_lane_graph_controllers_preserved": true,
+  "centers_reconstructed_from_xml": [
+    [
+      -3.206998550296008e-14,
+      2.4492936919729108e-14
+    ],
+    [
+      800.0,
+      2.44929369197291e-14
+    ],
+    [
+      1600.0,
+      2.4492936919729073e-14
+    ],
+    [
+      2400.0,
+      2.4492936919729073e-14
+    ],
+    [
+      3200.0,
+      2.4492936919729073e-14
+    ],
+    [
+      4000.0,
+      1.0562579014877188e-14
+    ]
+  ],
+  "grid_adjacent_center_distances": [
+    {
+      "a": 10,
+      "b": 10010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 10010,
+      "b": 20010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 20010,
+      "b": 30010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 30010,
+      "b": 40010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 40010,
+      "b": 50010,
+      "distance_m": 800.0
+    }
+  ],
+  "connected_clear_segments": [
+    {
+      "roads": [
+        3,
+        10001
+      ],
+      "reference_length_m": 755.0
+    },
+    {
+      "roads": [
+        10003,
+        20001
+      ],
+      "reference_length_m": 755.0
+    },
+    {
+      "roads": [
+        20003,
+        30001
+      ],
+      "reference_length_m": 755.0
+    },
+    {
+      "roads": [
+        30003,
+        40001
+      ],
+      "reference_length_m": 755.0
+    },
+    {
+      "roads": [
+        40003,
+        50001
+      ],
+      "reference_length_m": 755.0
+    }
+  ],
+  "physical_junctions": 6,
+  "scope": "XML arm axes reconstruct centers; every adjacent grid distance measured. Clear segments sum connected XML reference lengths, not stop-line storage."
+}
