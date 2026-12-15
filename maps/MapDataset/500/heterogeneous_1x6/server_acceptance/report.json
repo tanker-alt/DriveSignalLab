@@ -1,0 +1,287 @@
+{
+  "name": "mixed_1x6_spacing500",
+  "passed": true,
+  "opendrive_sha256": "d604e82c20035cc673e6590e12675443ff63ed2a56ac6d1058f4442060c0d968",
+  "port": 2640,
+  "stage": "drive_finished",
+  "collisions": [],
+  "visited_junctions": [
+    10,
+    10010,
+    20010,
+    30010,
+    40010,
+    50010
+  ],
+  "road_transitions": [
+    {
+      "tick": 0,
+      "road": 1,
+      "lane": -2,
+      "s": 25.000000000000018
+    },
+    {
+      "tick": 380,
+      "road": 101,
+      "lane": -1,
+      "s": 0.0655994415283403
+    },
+    {
+      "tick": 539,
+      "road": 3,
+      "lane": 2,
+      "s": 149.91428948193786
+    },
+    {
+      "tick": 940,
+      "road": 900000,
+      "lane": -2,
+      "s": 0.04191589727999778
+    },
+    {
+      "tick": 1365,
+      "road": 10001,
+      "lane": -2,
+      "s": 0.06460571289064498
+    },
+    {
+      "tick": 1777,
+      "road": 10101,
+      "lane": -1,
+      "s": 0.11087036132814498
+    },
+    {
+      "tick": 1936,
+      "road": 10003,
+      "lane": 2,
+      "s": 149.87750244140622
+    },
+    {
+      "tick": 2337,
+      "road": 900001,
+      "lane": -2,
+      "s": 0.07849121093751998
+    },
+    {
+      "tick": 2753,
+      "road": 20001,
+      "lane": -2,
+      "s": 0.15997314453126998
+    },
+    {
+      "tick": 3165,
+      "road": 20101,
+      "lane": -1,
+      "s": 0.20831298828126998
+    },
+    {
+      "tick": 3353,
+      "road": 20003,
+      "lane": 2,
+      "s": 149.93121337890622
+    },
+    {
+      "tick": 3754,
+      "road": 900002,
+      "lane": -2,
+      "s": 0.019287109375019984
+    },
+    {
+      "tick": 4161,
+      "road": 30001,
+      "lane": -2,
+      "s": 0.18041992187501998
+    },
+    {
+      "tick": 4573,
+      "road": 30101,
+      "lane": -1,
+      "s": 0.22753906250001998
+    },
+    {
+      "tick": 4761,
+      "road": 30003,
+      "lane": 2,
+      "s": 149.91198730468747
+    },
+    {
+      "tick": 5162,
+      "road": 900003,
+      "lane": -2,
+      "s": 0.038574218750019984
+    },
+    {
+      "tick": 5569,
+      "road": 40001,
+      "lane": -2,
+      "s": 0.19921875000001998
+    },
+    {
+      "tick": 5980,
+      "road": 40101,
+      "lane": -1,
+      "s": 0.000610351562519984
+    },
+    {
+      "tick": 6169,
+      "road": 40003,
+      "lane": 2,
+      "s": 149.89404296874997
+    },
+    {
+      "tick": 6570,
+      "road": 900004,
+      "lane": -2,
+      "s": 0.056640625000019984
+    },
+    {
+      "tick": 6986,
+      "road": 50001,
+      "lane": -2,
+      "s": 0.13769531250001998
+    },
+    {
+      "tick": 7398,
+      "road": 50101,
+      "lane": -1,
+      "s": 0.18627929687501998
+    },
+    {
+      "tick": 7557,
+      "road": 50003,
+      "lane": 2,
+      "s": 149.80224609374997
+    }
+  ],
+  "completed": true,
+  "max_tracking_error_m": 0.5000119209289551,
+  "min_z_m": 0.0027747878339141607,
+  "teleports": 0,
+  "respawns": 0,
+  "physics_enabled": true,
+  "signal_policy": "all green isolated single vehicle; not a signal timing/capacity experiment",
+  "render_policy": "all",
+  "server_driving_scope": "planned continuous route must cover every physical junction; direct vehicle controls, no traffic manager",
+  "appearance": "Native CARLA 1.0 runtime scenery; 0.9.15 simple mast finish is incompatible and is not applied",
+  "client": "1.0",
+  "server": "1.0",
+  "length_m": 2747.0,
+  "expected_junctions": [
+    10,
+    10010,
+    20010,
+    30010,
+    40010,
+    50010
+  ],
+  "native_signals": 54,
+  "loaded_map": "Carla/Maps/OpenDriveMap",
+  "vehicle_id": 1231,
+  "controller": {
+    "version": "server_physics_normalization_v3",
+    "wheelbase_m": 2.875,
+    "max_steer_angle_deg": 35.0,
+    "steering_curve": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        20.0,
+        0.800000011920929
+      ],
+      [
+        60.0,
+        0.4000000059604645
+      ],
+      [
+        120.0,
+        0.30000001192092896
+      ]
+    ],
+    "lookahead_m": 6.0,
+    "junction_target_speed_mps": 5.0,
+    "straight_target_speed_mps": 8.0
+  },
+  "tick_budget": 18913,
+  "tick": 7600,
+  "cursor": 2687,
+  "position": [
+    2533.20361328125,
+    5.250292778015137,
+    0.003885820973664522
+  ],
+  "speed_mps": 7.301932334899902,
+  "wall_seconds": 35.570290136151016,
+  "camera_frames": 1949,
+  "ticks": 7779,
+  "simulation_seconds": 388.95000000000005,
+  "camera_queue_drops": 0,
+  "observed_bridge_crossings": [
+    [
+      3,
+      900000,
+      10001
+    ],
+    [
+      10003,
+      900001,
+      20001
+    ],
+    [
+      20003,
+      900002,
+      30001
+    ],
+    [
+      30003,
+      900003,
+      40001
+    ],
+    [
+      40003,
+      900004,
+      50001
+    ]
+  ],
+  "expected_bridge_crossings": [
+    [
+      3,
+      900000,
+      10001
+    ],
+    [
+      10003,
+      900001,
+      20001
+    ],
+    [
+      20003,
+      900002,
+      30001
+    ],
+    [
+      30003,
+      900003,
+      40001
+    ],
+    [
+      40003,
+      900004,
+      50001
+    ]
+  ],
+  "seam_sequence_passed": true,
+  "ring_sequence_passed": true,
+  "required_junctions": [
+    10,
+    10010,
+    20010,
+    30010,
+    40010,
+    50010
+  ],
+  "settings_restored": true,
+  "remaining_dynamic_actors": [],
+  "finished_unix": 1797320225.0028062
+}

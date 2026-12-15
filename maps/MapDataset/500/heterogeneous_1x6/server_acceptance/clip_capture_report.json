@@ -1,0 +1,108 @@
+{
+  "name": "mixed_1x6_spacing500",
+  "passed": true,
+  "opendrive_sha256": "d604e82c20035cc673e6590e12675443ff63ed2a56ac6d1058f4442060c0d968",
+  "port": 2640,
+  "stage": "drive_finished",
+  "collisions": [],
+  "visited_junctions": [
+    10
+  ],
+  "road_transitions": [
+    {
+      "tick": 0,
+      "road": 1,
+      "lane": -2,
+      "s": 25.000000000000018
+    },
+    {
+      "tick": 380,
+      "road": 101,
+      "lane": -1,
+      "s": 0.0655994415283403
+    },
+    {
+      "tick": 539,
+      "road": 3,
+      "lane": 2,
+      "s": 149.91428948193786
+    }
+  ],
+  "completed": false,
+  "max_tracking_error_m": 0.4999004006385803,
+  "min_z_m": 0.0027747878339141607,
+  "teleports": 0,
+  "respawns": 0,
+  "physics_enabled": true,
+  "signal_policy": "all green isolated single vehicle; not a signal timing/capacity experiment",
+  "render_policy": "all",
+  "server_driving_scope": "planned continuous route must cover every physical junction; direct vehicle controls, no traffic manager",
+  "appearance": "Native CARLA 1.0 runtime scenery; 0.9.15 simple mast finish is incompatible and is not applied",
+  "client": "1.0",
+  "server": "1.0",
+  "length_m": 2747.0,
+  "expected_junctions": [
+    10,
+    10010,
+    20010,
+    30010,
+    40010,
+    50010
+  ],
+  "native_signals": 54,
+  "loaded_map": "Carla/Maps/OpenDriveMap",
+  "vehicle_id": 235,
+  "controller": {
+    "version": "server_physics_normalization_v3",
+    "wheelbase_m": 2.875,
+    "max_steer_angle_deg": 35.0,
+    "steering_curve": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        20.0,
+        0.800000011920929
+      ],
+      [
+        60.0,
+        0.4000000059604645
+      ],
+      [
+        120.0,
+        0.30000001192092896
+      ]
+    ],
+    "lookahead_m": 6.0,
+    "junction_target_speed_mps": 5.0,
+    "straight_target_speed_mps": 8.0
+  },
+  "tick_budget": 18913,
+  "tick": 600,
+  "cursor": 184,
+  "position": [
+    39.73773193359375,
+    5.250127792358398,
+    0.003866995684802532
+  ],
+  "speed_mps": 7.447493553161621,
+  "wall_seconds": 3.057049977593124,
+  "camera_frames": 160,
+  "clip_capture_complete": true,
+  "ticks": 621,
+  "simulation_seconds": 31.05,
+  "camera_queue_drops": 0,
+  "required_junctions": [
+    10,
+    10010,
+    20010,
+    30010,
+    40010,
+    50010
+  ],
+  "scope": "Separate first-junction short capture; full-route acceptance remains in results_v3",
+  "settings_restored": true,
+  "remaining_dynamic_actors": [],
+  "finished_unix": 1797321115.9348433
+}
