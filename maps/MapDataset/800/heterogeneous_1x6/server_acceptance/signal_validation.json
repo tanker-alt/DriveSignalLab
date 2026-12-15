@@ -1,0 +1,871 @@
+{
+  "passed": true,
+  "opendrive_sha256": "f96f25f839b48a541406a79dbb042b6feaff622a7ee229d05c57e6851116c9a2",
+  "signals": 54,
+  "bindings": [
+    {
+      "signal_id": "51042",
+      "expected": [
+        [
+          50004,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          50004,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31011",
+      "expected": [
+        [
+          30001,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          30001,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41043",
+      "expected": [
+        [
+          40004,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          40004,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "51012",
+      "expected": [
+        [
+          50001,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          50001,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "1042",
+      "expected": [
+        [
+          4,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21011",
+      "expected": [
+        [
+          20001,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          20001,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31041",
+      "expected": [
+        [
+          30004,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          30004,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41013",
+      "expected": [
+        [
+          40001,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          40001,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31013",
+      "expected": [
+        [
+          30001,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          30001,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31042",
+      "expected": [
+        [
+          30004,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          30004,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21042",
+      "expected": [
+        [
+          20004,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          20004,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41022",
+      "expected": [
+        [
+          40002,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          40002,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41021",
+      "expected": [
+        [
+          40002,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          40002,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "11042",
+      "expected": [
+        [
+          10004,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          10004,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "1012",
+      "expected": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21023",
+      "expected": [
+        [
+          20002,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          20002,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41011",
+      "expected": [
+        [
+          40001,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          40001,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41042",
+      "expected": [
+        [
+          40004,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          40004,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31022",
+      "expected": [
+        [
+          30002,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          30002,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41031",
+      "expected": [
+        [
+          40003,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          40003,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "51011",
+      "expected": [
+        [
+          50001,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          50001,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41033",
+      "expected": [
+        [
+          40003,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          40003,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21043",
+      "expected": [
+        [
+          20004,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          20004,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "11032",
+      "expected": [
+        [
+          10003,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          10003,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31012",
+      "expected": [
+        [
+          30001,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          30001,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21012",
+      "expected": [
+        [
+          20001,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          20001,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "51041",
+      "expected": [
+        [
+          50004,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          50004,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21033",
+      "expected": [
+        [
+          20003,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          20003,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21031",
+      "expected": [
+        [
+          20003,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          20003,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31031",
+      "expected": [
+        [
+          30003,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          30003,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41032",
+      "expected": [
+        [
+          40003,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          40003,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21022",
+      "expected": [
+        [
+          20002,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          20002,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21021",
+      "expected": [
+        [
+          20002,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          20002,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21032",
+      "expected": [
+        [
+          20003,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          20003,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41023",
+      "expected": [
+        [
+          40002,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          40002,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21013",
+      "expected": [
+        [
+          20001,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          20001,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31021",
+      "expected": [
+        [
+          30002,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          30002,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "21041",
+      "expected": [
+        [
+          20004,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          20004,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41012",
+      "expected": [
+        [
+          40001,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          40001,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "1041",
+      "expected": [
+        [
+          4,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          4,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31043",
+      "expected": [
+        [
+          30004,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          30004,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31033",
+      "expected": [
+        [
+          30003,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          30003,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31032",
+      "expected": [
+        [
+          30003,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          30003,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "31023",
+      "expected": [
+        [
+          30002,
+          -3
+        ]
+      ],
+      "actual": [
+        [
+          30002,
+          -3
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "11041",
+      "expected": [
+        [
+          10004,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          10004,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "51031",
+      "expected": [
+        [
+          50003,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          50003,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "41041",
+      "expected": [
+        [
+          40004,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          40004,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "11031",
+      "expected": [
+        [
+          10003,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          10003,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "51032",
+      "expected": [
+        [
+          50003,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          50003,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "11012",
+      "expected": [
+        [
+          10001,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          10001,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "1031",
+      "expected": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "1032",
+      "expected": [
+        [
+          3,
+          -2
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          -2
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "11011",
+      "expected": [
+        [
+          10001,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          10001,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    },
+    {
+      "signal_id": "1011",
+      "expected": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          -1
+        ]
+      ],
+      "native_light_box_count": 7
+    }
+  ]
+}
