@@ -1,0 +1,189 @@
+{
+  "passed": true,
+  "opendrive_sha256": "0cdd45b9a39ceff7d19a91128c2ed102c9b521a8ecd47ff510e19583251b45e6",
+  "v9_movements_signals_lane_graph_controllers_preserved": true,
+  "centers_reconstructed_from_xml": [
+    [
+      3.862589262406871e-15,
+      2.3319617833571668e-14
+    ],
+    [
+      800.0,
+      1.0562579014877188e-14
+    ],
+    [
+      1600.0,
+      1.0348265514833672e-14
+    ],
+    [
+      2.331961783357168e-14,
+      800.0
+    ],
+    [
+      800.0,
+      799.9999999999999
+    ],
+    [
+      1600.0,
+      800.0000000000001
+    ],
+    [
+      -3.206998550296005e-14,
+      1600.0
+    ],
+    [
+      799.9999999999999,
+      1600.0
+    ],
+    [
+      1600.0,
+      1600.0
+    ]
+  ],
+  "grid_adjacent_center_distances": [
+    {
+      "a": 10,
+      "b": 10010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 10,
+      "b": 30010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 10010,
+      "b": 20010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 10010,
+      "b": 40010,
+      "distance_m": 799.9999999999999
+    },
+    {
+      "a": 20010,
+      "b": 50010,
+      "distance_m": 800.0000000000001
+    },
+    {
+      "a": 30010,
+      "b": 40010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 30010,
+      "b": 60010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 40010,
+      "b": 50010,
+      "distance_m": 800.0
+    },
+    {
+      "a": 40010,
+      "b": 70010,
+      "distance_m": 800.0000000000001
+    },
+    {
+      "a": 50010,
+      "b": 80010,
+      "distance_m": 799.9999999999999
+    },
+    {
+      "a": 60010,
+      "b": 70010,
+      "distance_m": 799.9999999999999
+    },
+    {
+      "a": 70010,
+      "b": 80010,
+      "distance_m": 800.0000000000001
+    }
+  ],
+  "connected_clear_segments": [
+    {
+      "roads": [
+        3,
+        10001,
+        900000
+      ],
+      "reference_length_m": 758.5
+    },
+    {
+      "roads": [
+        4,
+        30002,
+        900001
+      ],
+      "reference_length_m": 762.0
+    },
+    {
+      "roads": [
+        10003,
+        20001,
+        900002
+      ],
+      "reference_length_m": 758.5
+    },
+    {
+      "roads": [
+        10004,
+        40002,
+        900003
+      ],
+      "reference_length_m": 723.5
+    },
+    {
+      "roads": [
+        20004,
+        50002,
+        900004
+      ],
+      "reference_length_m": 758.5
+    },
+    {
+      "roads": [
+        30003,
+        40001,
+        900005
+      ],
+      "reference_length_m": 727.0
+    },
+    {
+      "roads": [
+        40003,
+        50001,
+        900006
+      ],
+      "reference_length_m": 723.5
+    },
+    {
+      "roads": [
+        40004,
+        70002,
+        900007
+      ],
+      "reference_length_m": 727.0
+    },
+    {
+      "roads": [
+        50004,
+        80002,
+        900008
+      ],
+      "reference_length_m": 755.0
+    },
+    {
+      "roads": [
+        60003,
+        70001,
+        900009
+      ],
+      "reference_length_m": 758.5
+    }
+  ],
+  "physical_junctions": 12,
+  "scope": "XML arm axes reconstruct centers; every adjacent grid distance measured. Clear segments sum connected XML reference lengths, not stop-line storage."
+}
